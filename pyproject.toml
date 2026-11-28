@@ -1,0 +1,34 @@
+[project]
+name = "andersleno"
+version = "0.1.0"
+description = "Binder repo (notebooks) for andersle.no"
+requires-python = ">=3.14"
+dependencies = [
+    "numpy",
+    "scipy",
+    "pandas",
+    "scikit-learn",
+    "statsmodels",
+    "matplotlib",
+    "seaborn",
+    "rdkit",
+    "py3Dmol",
+    "ipywidgets",
+    "notebook",
+    "sphinx",
+    "nbsphinx",
+    "pydata-sphinx-theme",
+    "lxml",
+    "fortecubeview",
+    "pythreejs",
+    "scikit-image",
+    "pyscf",
+    "shap",
+    "catboost",
+    "graphviz",
+    "tqdm",
+    "requests",
+]
+
+[tool.uv]
+package = false
