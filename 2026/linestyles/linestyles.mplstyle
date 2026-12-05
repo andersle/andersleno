@@ -1,5 +1,5 @@
 # Colours and line styles from the post on line styles at andersle.no.
-axes.prop_cycle: cycler('color', ['002da5', 'e13c3c', 'f0b44b', '000000']) + cycler('linestyle', ['-', (0, (5, 3)), (0, (5, 2.5, 0.01, 2.5)), (0, (0.01, 2.2))])
+axes.prop_cycle: cycler('color', ['002da5', 'd22d3c', 'dc9a1e', '000000', '0096e1', '783c69']) + cycler('linestyle', ['-', (0, (5, 3)), (0, (5, 2.5, 0.01, 2.5)), (0, (0.01, 2.2)), (0, (9, 3)), (0, (2, 2.5))])
 lines.dash_capstyle: round
 lines.linewidth: 2.0
 legend.handlelength: 3.2
