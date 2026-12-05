@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Highlighting fingerprints with RDKit &#8212; andersle.no</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=bd9a686b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/timeline.css?v=ee2987d7" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/style-nbsphinx.css?v=c1d175d7" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'posts/2022/drawfingerprint/drawfingerprint';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../../_static/light-mode.js?v=3c86763b"></script>
+    <script src="../../../_static/timeago.js?v=ba669d5b"></script>
+    <script src="../../../_static/recent-posts.js?v=f42c1ad9"></script>
+    <script src="../../../_static/math-punctuation.js?v=935b7cd6"></script>
+    <link rel="canonical" href="https://andersle.no/posts/2022/drawfingerprint/drawfingerprint.html" />
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Visualising molecules with RDKit and py3Dmol" href="../rdkitandpy3dmol/rdkit.html" />
+    <link rel="prev" title="Visualising molecular orbitals" href="../mo/mo.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Dec 05, 2026"/>
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../../../_static/logo.png" class="logo__image only-light" alt=""/>
+    <img src="../../../_static/logo.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">andersle.no</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../about/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../archive.html">
+    Archive
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../categories.html">
+    Categories
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tags.html">
+    Tags
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/andersle/andersleno" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://mybinder.org/v2/gh/andersle/andersleno/main?urlpath=/tree" title="Binder" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="https://mybinder.org/badge_logo.svg" class="icon-link-image" alt="Binder"/></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../about/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../archive.html">
+    Archive
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../categories.html">
+    Categories
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tags.html">
+    Tags
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/andersle/andersleno" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://mybinder.org/v2/gh/andersle/andersleno/main?urlpath=/tree" title="Binder" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="https://mybinder.org/badge_logo.svg" class="icon-link-image" alt="Binder"/></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../2026/2026.html">2026 (2)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../2026/linestyles/linestyles.html">Selecting colours and line styles for figures with several curves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../2026/polyprotic/polyprotic.html">Calculating the pH and titration curves of polyprotic acids</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../2022.html">2022 (5)</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../acid/acid.html">Calculating the pH in weak acids</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../esol/esol.html">Predicting solubilities with molecular descriptors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mo/mo.html">Visualising molecular orbitals</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Highlighting fingerprints with RDKit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rdkitandpy3dmol/rdkit.html">Visualising molecules with RDKit and py3Dmol</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../archive.html" class="nav-link">Archive</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../2022.html" class="nav-link">2022 (5)</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Highlighting fingerprints with RDKit</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="highlighting-fingerprints-with-rdkit">
+<span id="drawfingerprint-drawfingerprint"></span><h1>Highlighting fingerprints with RDKit<a class="headerlink" href="#highlighting-fingerprints-with-rdkit" title="Link to this heading">#</a></h1>
+
+<p class ="text-secondary pb-0 pt-0">
+<a href="../rdkitandpy3dmol/rdkit.html#rdkitpy3dmol-rdkitpy3dmol">&larr; Previous</a> &vert; <a href="../mo/mo.html#mo-mo">Next &rarr;</a></br>
+July 21, 2022 (<time class="timeago" datetime="2022-07-21 22:00:00">2022-07-21 22:00:00</time>) by Anders Lervik &vert; Category: <a href="../../categories.html#category-chemistry">chemistry</a>
+</br>
+Tagged:  <a href="../../tags.html#tag-cheminformatics"> cheminformatics</a> &vert;  <a href="../../tags.html#tag-chemistry"> chemistry</a> &vert;  <a href="../../tags.html#tag-fingerprint"> fingerprint</a> &vert;  <a href="../../tags.html#tag-jupyter"> jupyter</a> &vert;  <a href="../../tags.html#tag-molecules"> molecules</a> &vert;  <a href="../../tags.html#tag-python"> python</a> &vert;  <a href="../../tags.html#tag-rdkit"> rdkit</a>  </p><nav class="contents local" id="contents">
+<ul class="simple">
+<li><p><a class="reference internal" href="#introduction" id="id1">Introduction</a></p></li>
+<li><p><a class="reference internal" href="#example-drawing-fingerprint-bits" id="id2">Example: Drawing fingerprint bits</a></p></li>
+<li><p><a class="reference internal" href="#summary" id="id3">Summary</a></p></li>
+</ul>
+</nav>
+<section id="introduction">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">Introduction</a><a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
+<p>Fingerprints are interesting <a class="reference external" href="https://en.wikipedia.org/wiki/Molecular_descriptor">molecular descriptors</a>,
+and <a class="reference external" href="https://www.rdkit.org/">RDKit</a> can calculate
+<a class="reference external" href="https://www.rdkit.org/docs/GettingStartedInPython.html#list-of-available-fingerprints">many different fingerprints</a>.
+Sometimes it can be informative to depict the on bits for fingerprints, and
+RDKit <a class="reference external" href="https://www.rdkit.org/docs/GettingStartedInPython.html#generating-images-of-fingerprint-bits">has methods for this</a>.
+These methods focus on the environment of the central atom of the bit and do
+not show the whole molecule. Here is an example of how the whole
+molecule can be depicted together with the active bit(s), as in this image:</p>
+<a class="img-fluid reference internal image-reference" href="../../../_images/fingerprint.png"><img alt="A molecule with an active bit depicted" class="align-center img-fluid" src="../../../_images/fingerprint.png" width="200" />
+</a>
+</section>
+<section id="example-drawing-fingerprint-bits">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">Example: Drawing fingerprint bits</a><a class="headerlink" href="#example-drawing-fingerprint-bits" title="Link to this heading">#</a></h2>
+<a class="reference external image-reference" href="https://mybinder.org/v2/gh/andersle/andersleno/main?urlpath=/tree/2022%2Fdrawfingerprint%2Fdrawfingerprint.ipynb"><img alt="https://mybinder.org/badge_logo.svg" src="https://mybinder.org/badge_logo.svg" />
+</a>
+<p>We start by importing RDKit (and matplotlib for showing some colours):</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">rdkit</span><span class="w"> </span><span class="kn">import</span> <span class="n">Chem</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rdkit.Chem</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">AllChem</span><span class="p">,</span>
+    <span class="n">rdCoordGen</span><span class="p">,</span>
+    <span class="n">rdFingerprintGenerator</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rdkit.Chem</span><span class="w"> </span><span class="kn">import</span> <span class="n">Draw</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rdkit.Chem.Draw</span><span class="w"> </span><span class="kn">import</span> <span class="n">IPythonConsole</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">pyplot</span> <span class="k">as</span> <span class="n">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="kn">import</span> <span class="n">Rectangle</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">SVG</span>
+
+<span class="n">sns</span><span class="o">.</span><span class="n">set_theme</span><span class="p">(</span><span class="n">style</span><span class="o">=</span><span class="s2">"ticks"</span><span class="p">,</span> <span class="n">context</span><span class="o">=</span><span class="s2">"notebook"</span><span class="p">,</span> <span class="n">palette</span><span class="o">=</span><span class="s2">"colorblind"</span><span class="p">)</span>
+<span class="n">IPythonConsole</span><span class="o">.</span><span class="n">ipython_useSVG</span> <span class="o">=</span> <span class="kc">True</span>  <span class="c1"># Use higher quality images for molecules</span>
+</pre></div>
+</div>
+</div>
+<p>I will use <a class="reference external" href="https://en.wikipedia.org/wiki/Nicotinamide">niacinamide</a> as an example. Let us create it from smiles and draw the molecule with RDKit:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">niacinamide</span> <span class="o">=</span> <span class="n">Chem</span><span class="o">.</span><span class="n">MolFromSmiles</span><span class="p">(</span><span class="s2">"c1cc(cnc1)C(=O)N"</span><span class="p">)</span>
+<span class="n">rdCoordGen</span><span class="o">.</span><span class="n">AddCoords</span><span class="p">(</span><span class="n">niacinamide</span><span class="p">)</span>
+<span class="n">niacinamide</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="output_area rendered_html docutils container">
+<!--?xml version='1.0' encoding='iso-8859-1'?-->
+<svg version="1.1" baseprofile="full" xmlns="http://www.w3.org/2000/svg" xmlns:rdkit="http://www.rdkit.org/xml" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" width="450px" height="150px" viewbox="0 0 450 150">
+<!-- END OF HEADER -->
+<rect style="opacity:1.0;fill:#FFFFFF;stroke:none" width="450.0" height="150.0" x="0.0" y="0.0"> </rect>
+<path class="bond-0 atom-0 atom-1" d="M 244.9,124.3 L 244.8,87.9" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-1 atom-1 atom-2" d="M 244.8,87.9 L 213.3,69.8" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-1 atom-1 atom-2" d="M 239.3,91.1 L 213.3,76.1" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-2 atom-2 atom-3" d="M 213.3,69.8 L 181.8,88.0" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-3 atom-3 atom-4" d="M 181.8,88.0 L 181.9,101.8" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-3 atom-3 atom-4" d="M 181.9,101.8 L 181.9,115.5" style="fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-3 atom-3 atom-4" d="M 187.3,91.2 L 187.3,103.3" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-3 atom-3 atom-4" d="M 187.3,103.3 L 187.3,115.5" style="fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-4 atom-4 atom-5" d="M 189.0,128.4 L 201.2,135.5" style="fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-4 atom-4 atom-5" d="M 201.2,135.5 L 213.4,142.5" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-5 atom-2 atom-6" d="M 213.3,69.8 L 213.2,33.5" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-6 atom-6 atom-7" d="M 215.9,31.9 L 203.6,24.8" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-6 atom-6 atom-7" d="M 203.6,24.8 L 191.3,17.7" style="fill:none;fill-rule:evenodd;stroke:#FF0000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-6 atom-6 atom-7" d="M 213.2,36.6 L 200.9,29.5" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-6 atom-6 atom-7" d="M 200.9,29.5 L 188.6,22.5" style="fill:none;fill-rule:evenodd;stroke:#FF0000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-7 atom-6 atom-8" d="M 213.2,33.5 L 225.4,26.4" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-7 atom-6 atom-8" d="M 225.4,26.4 L 237.6,19.3" style="fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-8 atom-5 atom-0" d="M 213.4,142.5 L 244.9,124.3" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-8 atom-5 atom-0" d="M 213.4,136.2 L 239.4,121.1" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path d="M 244.9,122.4 L 244.9,124.3 L 243.3,125.2" style="fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;"></path>
+<path d="M 244.8,89.7 L 244.8,87.9 L 243.2,87.0" style="fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;"></path>
+<path d="M 183.4,87.1 L 181.8,88.0 L 181.8,88.7" style="fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;"></path>
+<path d="M 212.8,142.1 L 213.4,142.5 L 215.0,141.6" style="fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;"></path>
+<path d="M 213.2,35.3 L 213.2,33.5 L 213.8,33.1" style="fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;"></path>
+<path class="atom-4" d="M 178.5 116.7
+L 183.6 124.8
+Q 184.1 125.7, 184.9 127.1
+Q 185.7 128.6, 185.7 128.7
+L 185.7 116.7
+L 187.8 116.7
+L 187.8 132.1
+L 185.7 132.1
+L 180.2 123.2
+Q 179.6 122.1, 178.9 120.9
+Q 178.3 119.7, 178.1 119.4
+L 178.1 132.1
+L 176.1 132.1
+L 176.1 116.7
+L 178.5 116.7
+" fill="#0000FF"></path>
+<path class="atom-7" d="M 174.6 15.4
+Q 174.6 11.7, 176.4 9.6
+Q 178.3 7.5, 181.7 7.5
+Q 185.1 7.5, 186.9 9.6
+Q 188.8 11.7, 188.8 15.4
+Q 188.8 19.1, 186.9 21.3
+Q 185.1 23.4, 181.7 23.4
+Q 178.3 23.4, 176.4 21.3
+Q 174.6 19.2, 174.6 15.4
+M 181.7 21.7
+Q 184.0 21.7, 185.3 20.1
+Q 186.6 18.5, 186.6 15.4
+Q 186.6 12.4, 185.3 10.8
+Q 184.0 9.3, 181.7 9.3
+Q 179.3 9.3, 178.0 10.8
+Q 176.8 12.3, 176.8 15.4
+Q 176.8 18.5, 178.0 20.1
+Q 179.3 21.7, 181.7 21.7
+" fill="#FF0000"></path>
+<path class="atom-8" d="M 241.2 7.5
+L 246.3 15.7
+Q 246.8 16.5, 247.6 17.9
+Q 248.4 19.4, 248.5 19.5
+L 248.5 7.5
+L 250.5 7.5
+L 250.5 22.9
+L 248.4 22.9
+L 243.0 14.0
+Q 242.3 13.0, 241.6 11.8
+Q 241.0 10.6, 240.8 10.2
+L 240.8 22.9
+L 238.8 22.9
+L 238.8 7.5
+L 241.2 7.5
+" fill="#0000FF"></path>
+<path class="atom-8" d="M 253.5 7.5
+L 255.5 7.5
+L 255.5 14.1
+L 263.4 14.1
+L 263.4 7.5
+L 265.5 7.5
+L 265.5 22.9
+L 263.4 22.9
+L 263.4 15.8
+L 255.5 15.8
+L 255.5 22.9
+L 253.5 22.9
+L 253.5 7.5
+" fill="#0000FF"></path>
+<path class="atom-8" d="M 268.6 22.4
+Q 268.9 21.4, 269.8 20.9
+Q 270.7 20.4, 272.0 20.4
+Q 273.5 20.4, 274.4 21.2
+Q 275.2 22.0, 275.2 23.5
+Q 275.2 25.0, 274.1 26.4
+Q 273.0 27.8, 270.7 29.5
+L 275.4 29.5
+L 275.4 30.7
+L 268.5 30.7
+L 268.5 29.7
+Q 270.4 28.3, 271.6 27.3
+Q 272.7 26.3, 273.2 25.4
+Q 273.8 24.5, 273.8 23.6
+Q 273.8 22.6, 273.3 22.1
+Q 272.8 21.5, 272.0 21.5
+Q 271.1 21.5, 270.6 21.8
+Q 270.0 22.2, 269.7 22.9
+L 268.6 22.4
+" fill="#0000FF"></path>
+</svg></div>
+</div>
+<p>And we calculate the <a class="reference external" href="https://www.rdkit.org/docs/GettingStartedInPython.html#morgan-fingerprints-circular-fingerprints">Morgan fingerprint</a> with a radius of 2:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">generator</span> <span class="o">=</span> <span class="n">rdFingerprintGenerator</span><span class="o">.</span><span class="n">GetMorganGenerator</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">fpSize</span><span class="o">=</span><span class="mi">2048</span><span class="p">)</span>
+<span class="n">output</span> <span class="o">=</span> <span class="n">rdFingerprintGenerator</span><span class="o">.</span><span class="n">AdditionalOutput</span><span class="p">()</span>
+<span class="n">output</span><span class="o">.</span><span class="n">AllocateBitInfoMap</span><span class="p">()</span>  <span class="c1"># Store information about the on bits</span>
+<span class="n">fp</span> <span class="o">=</span> <span class="n">generator</span><span class="o">.</span><span class="n">GetFingerprint</span><span class="p">(</span><span class="n">niacinamide</span><span class="p">,</span> <span class="n">additionalOutput</span><span class="o">=</span><span class="n">output</span><span class="p">)</span>
+<span class="n">info</span> <span class="o">=</span> <span class="n">output</span><span class="o">.</span><span class="n">GetBitInfoMap</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<p>RDKit already has methods for depicting bits from fingerprints:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">on_bits</span> <span class="o">=</span> <span class="p">[(</span><span class="n">niacinamide</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">info</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">fp</span><span class="o">.</span><span class="n">GetOnBits</span><span class="p">()]</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">on_bits</span><span class="p">]</span>
+<span class="n">Draw</span><span class="o">.</span><span class="n">DrawMorganBits</span><span class="p">(</span><span class="n">on_bits</span><span class="p">,</span> <span class="n">molsPerRow</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">legends</span><span class="o">=</span><span class="n">labels</span><span class="p">)</span>  <span class="c1"># Draw the on bits</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/posts_2022_drawfingerprint_drawfingerprint_8_0.svg" src="../../../_static/images/2022/drawfingerprint/posts_2022_drawfingerprint_drawfingerprint_8_0.svg">
+</div>
+</div>
+<p>Now, we will draw the full molecule and highlight the atoms/bonds that are part of the bit.</p>
+<p>First, we define the colours to use for the highlighting. Here, I use the colour map of <a class="reference external" href="https://jfly.uni-koeln.de/color/">Okabe &amp; Ito</a>:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">COLOR_TUPLES</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="mi">230</span><span class="p">,</span> <span class="mi">159</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+    <span class="p">(</span><span class="mi">86</span><span class="p">,</span> <span class="mi">180</span><span class="p">,</span> <span class="mi">233</span><span class="p">),</span>
+    <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">158</span><span class="p">,</span> <span class="mi">115</span><span class="p">),</span>
+    <span class="p">(</span><span class="mi">240</span><span class="p">,</span> <span class="mi">228</span><span class="p">,</span> <span class="mi">66</span><span class="p">),</span>
+    <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">114</span><span class="p">,</span> <span class="mi">178</span><span class="p">),</span>
+    <span class="p">(</span><span class="mi">213</span><span class="p">,</span> <span class="mi">94</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+    <span class="p">(</span><span class="mi">204</span><span class="p">,</span> <span class="mi">121</span><span class="p">,</span> <span class="mi">167</span><span class="p">),</span>
+    <span class="p">(</span><span class="mi">204</span><span class="p">,</span> <span class="mi">204</span><span class="p">,</span> <span class="mi">204</span><span class="p">),</span>  <span class="c1"># Grey, added by me</span>
+<span class="p">]</span>
+<span class="n">COLOR_FRAC</span> <span class="o">=</span> <span class="p">[</span><span class="nb">tuple</span><span class="p">(</span><span class="n">x</span> <span class="o">/</span> <span class="mi">255</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">color</span><span class="p">)</span> <span class="k">for</span> <span class="n">color</span> <span class="ow">in</span> <span class="n">COLOR_TUPLES</span><span class="p">]</span>
+<span class="n">COLOR_MAP</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"Center atom"</span><span class="p">:</span> <span class="n">COLOR_FRAC</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+    <span class="s2">"Atom in a ring"</span><span class="p">:</span> <span class="n">COLOR_FRAC</span><span class="p">[</span><span class="mi">6</span><span class="p">],</span>
+    <span class="s2">"Aromatic atom"</span><span class="p">:</span> <span class="n">COLOR_FRAC</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span>
+    <span class="s2">"Other atoms"</span><span class="p">:</span> <span class="n">COLOR_FRAC</span><span class="p">[</span><span class="mi">7</span><span class="p">],</span>
+    <span class="s2">"Bonds"</span><span class="p">:</span> <span class="n">COLOR_FRAC</span><span class="p">[</span><span class="mi">7</span><span class="p">],</span>
+<span class="p">}</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">txt</span><span class="p">,</span> <span class="n">color</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">COLOR_MAP</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">txt</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="s2">"xx-large"</span><span class="p">,</span> <span class="n">backgroundcolor</span><span class="o">=</span><span class="n">color</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="s2">"Colors:"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="s2">"xx-large"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/posts_2022_drawfingerprint_drawfingerprint_10_0.png" src="../../../_static/images/2022/drawfingerprint/posts_2022_drawfingerprint_drawfingerprint_10_0.png">
+</div>
+</div>
+<p>Next, we define some methods that will add colours for us:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">get_atom_colors</span><span class="p">(</span><span class="n">molecule</span><span class="p">,</span> <span class="n">atoms</span><span class="p">,</span> <span class="n">centers</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Define some colours for different atoms."""</span>
+    <span class="n">colors</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">atom</span> <span class="ow">in</span> <span class="n">atoms</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">centers</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">atom</span> <span class="ow">in</span> <span class="n">centers</span><span class="p">:</span>
+            <span class="n">colors</span><span class="p">[</span><span class="n">atom</span><span class="p">]</span> <span class="o">=</span> <span class="n">COLOR_MAP</span><span class="p">[</span><span class="s2">"Center atom"</span><span class="p">]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">molecule</span><span class="o">.</span><span class="n">GetAtomWithIdx</span><span class="p">(</span><span class="n">atom</span><span class="p">)</span><span class="o">.</span><span class="n">GetIsAromatic</span><span class="p">():</span>
+                <span class="n">colors</span><span class="p">[</span><span class="n">atom</span><span class="p">]</span> <span class="o">=</span> <span class="n">COLOR_MAP</span><span class="p">[</span><span class="s2">"Aromatic atom"</span><span class="p">]</span>
+            <span class="k">elif</span> <span class="n">molecule</span><span class="o">.</span><span class="n">GetAtomWithIdx</span><span class="p">(</span><span class="n">atom</span><span class="p">)</span><span class="o">.</span><span class="n">IsInRing</span><span class="p">():</span>
+                <span class="n">colors</span><span class="p">[</span><span class="n">atom</span><span class="p">]</span> <span class="o">=</span> <span class="n">COLOR_MAP</span><span class="p">[</span><span class="s2">"Atom in a ring"</span><span class="p">]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">colors</span><span class="p">[</span><span class="n">atom</span><span class="p">]</span> <span class="o">=</span> <span class="n">COLOR_MAP</span><span class="p">[</span><span class="s2">"Other atoms"</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">colors</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">get_bond_colors</span><span class="p">(</span><span class="n">bonds</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Define colours for bonds."""</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">bond</span><span class="p">:</span> <span class="n">COLOR_MAP</span><span class="p">[</span><span class="s2">"Bonds"</span><span class="p">]</span> <span class="k">for</span> <span class="n">bond</span> <span class="ow">in</span> <span class="n">bonds</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<p>Let us take a look at the fingerprint info we get from the method generating the fingerprint:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="mi">1043</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+((0, 2),)
+</pre></div></div>
+</div>
+<p>The bits are a tuple of tuples on the form: <code class="docutils literal notranslate"><span class="pre">((center,</span> <span class="pre">radius),)</span></code> where <code class="docutils literal notranslate"><span class="pre">center</span></code> is the index of the centre atom, and <code class="docutils literal notranslate"><span class="pre">radius</span></code> is the radius used in the fingerprint. For depicting the fingerprint, we will first grab the environment of the centre atom within the radius.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">get_environment</span><span class="p">(</span><span class="n">molecule</span><span class="p">,</span> <span class="n">center</span><span class="p">,</span> <span class="n">radius</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Get the environment of a certain radius around a centre atom."""</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">molecule</span><span class="o">.</span><span class="n">GetNumConformers</span><span class="p">():</span>
+        <span class="n">rdDepictor</span><span class="o">.</span><span class="n">Compute2DCoords</span><span class="p">(</span><span class="n">mol</span><span class="p">)</span>
+    <span class="n">env</span> <span class="o">=</span> <span class="n">Chem</span><span class="o">.</span><span class="n">FindAtomEnvironmentOfRadiusN</span><span class="p">(</span><span class="n">molecule</span><span class="p">,</span> <span class="n">radius</span><span class="p">,</span> <span class="n">center</span><span class="p">)</span>
+    <span class="n">atoms</span> <span class="o">=</span> <span class="nb">set</span><span class="p">([</span><span class="n">center</span><span class="p">])</span>
+    <span class="n">bonds</span> <span class="o">=</span> <span class="nb">set</span><span class="p">([])</span>
+    <span class="k">for</span> <span class="n">bond</span> <span class="ow">in</span> <span class="n">env</span><span class="p">:</span>
+        <span class="n">atoms</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">molecule</span><span class="o">.</span><span class="n">GetBondWithIdx</span><span class="p">(</span><span class="n">bond</span><span class="p">)</span><span class="o">.</span><span class="n">GetBeginAtomIdx</span><span class="p">())</span>
+        <span class="n">atoms</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">molecule</span><span class="o">.</span><span class="n">GetBondWithIdx</span><span class="p">(</span><span class="n">bond</span><span class="p">)</span><span class="o">.</span><span class="n">GetEndAtomIdx</span><span class="p">())</span>
+        <span class="n">bonds</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">bond</span><span class="p">)</span>
+    <span class="n">atoms</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">atoms</span><span class="p">)</span>
+    <span class="n">bonds</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">bonds</span><span class="p">)</span>
+
+    <span class="n">atom_colors</span> <span class="o">=</span> <span class="n">get_atom_colors</span><span class="p">(</span><span class="n">molecule</span><span class="p">,</span> <span class="n">atoms</span><span class="p">,</span> <span class="n">centers</span><span class="o">=</span><span class="nb">set</span><span class="p">([</span><span class="n">center</span><span class="p">]))</span>
+    <span class="n">bond_colors</span> <span class="o">=</span> <span class="n">get_bond_colors</span><span class="p">(</span><span class="n">bonds</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">atoms</span><span class="p">,</span> <span class="n">bonds</span><span class="p">,</span> <span class="n">atom_colors</span><span class="p">,</span> <span class="n">bond_colors</span>
+</pre></div>
+</div>
+</div>
+<p>Let us try this on bit <code class="docutils literal notranslate"><span class="pre">1043</span></code> where the centre was <code class="docutils literal notranslate"><span class="pre">0</span></code> and the radius was <code class="docutils literal notranslate"><span class="pre">2</span></code>:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">atoms</span><span class="p">,</span> <span class="n">bonds</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">get_environment</span><span class="p">(</span><span class="n">niacinamide</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Atoms:"</span><span class="p">,</span> <span class="n">atoms</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Bonds:"</span><span class="p">,</span> <span class="n">bonds</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Atoms: [0, 1, 2, 4, 5]
+Bonds: [0, 8, 4, 1]
+</pre></div></div>
+</div>
+<p>Let us check that we got the correct atoms and bonds, by labelling them by their index:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mol</span> <span class="o">=</span> <span class="n">Chem</span><span class="o">.</span><span class="n">Mol</span><span class="p">(</span><span class="n">niacinamide</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">atoms</span><span class="p">:</span>
+    <span class="n">mol</span><span class="o">.</span><span class="n">GetAtomWithIdx</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="o">.</span><span class="n">SetProp</span><span class="p">(</span><span class="s2">"atomNote"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"A-</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">bonds</span><span class="p">:</span>
+    <span class="n">mol</span><span class="o">.</span><span class="n">GetBondWithIdx</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="o">.</span><span class="n">SetProp</span><span class="p">(</span><span class="s2">"bondNote"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"B-</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">mol</span><span class="o">.</span><span class="n">GetAtomWithIdx</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">SetProp</span><span class="p">(</span><span class="s2">"atomNote"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"A-0 (center)"</span><span class="p">)</span>
+<span class="n">canv</span> <span class="o">=</span> <span class="n">Draw</span><span class="o">.</span><span class="n">rdMolDraw2D</span><span class="o">.</span><span class="n">MolDraw2DSVG</span><span class="p">(</span><span class="mi">250</span><span class="p">,</span> <span class="mi">250</span><span class="p">)</span>  <span class="c1"># or MolDraw2DSVG</span>
+<span class="n">canv</span><span class="o">.</span><span class="n">DrawMolecule</span><span class="p">(</span>
+    <span class="n">mol</span><span class="p">,</span>
+    <span class="n">highlightAtoms</span><span class="o">=</span><span class="n">atoms</span><span class="p">,</span>
+    <span class="n">highlightBonds</span><span class="o">=</span><span class="n">bonds</span><span class="p">,</span>
+    <span class="n">highlightBondColors</span><span class="o">=</span><span class="p">{</span><span class="n">i</span><span class="p">:</span> <span class="p">(</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">bonds</span><span class="p">},</span>
+<span class="p">)</span>
+<span class="n">canv</span><span class="o">.</span><span class="n">FinishDrawing</span><span class="p">()</span>
+<span class="n">SVG</span><span class="p">(</span><span class="n">canv</span><span class="o">.</span><span class="n">GetDrawingText</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/posts_2022_drawfingerprint_drawfingerprint_20_0.svg" src="../../../_static/images/2022/drawfingerprint/posts_2022_drawfingerprint_drawfingerprint_20_0.svg">
+</div>
+</div>
+<p>So, we are able to pick out the correct atoms and bonds. We can also compare with the bit-drawing from RDKit:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Draw</span><span class="o">.</span><span class="n">DrawMorganBit</span><span class="p">(</span><span class="n">niacinamide</span><span class="p">,</span> <span class="mi">1043</span><span class="p">,</span> <span class="n">info</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/posts_2022_drawfingerprint_drawfingerprint_22_0.svg" src="../../../_static/images/2022/drawfingerprint/posts_2022_drawfingerprint_drawfingerprint_22_0.svg">
+</div>
+</div>
+<p>OK, so that seems to work fine. Let us put all that into a method that will draw a selected bit. Since each bit can occur several times in the same molecule, we will draw a grid to handle that:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">draw_molecule_and_bit_info_grid</span><span class="p">(</span>
+    <span class="n">molecule</span><span class="p">,</span> <span class="n">info</span><span class="p">,</span> <span class="n">bit</span><span class="p">,</span> <span class="n">max_examples</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">mols_per_row</span><span class="o">=</span><span class="mi">3</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Highlight a bit in a given molecule."""</span>
+    <span class="n">atoms_to_highlight</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">bonds_to_highlight</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">atoms_to_highlight_colors</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">bonds_to_highlight_colors</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">molecules_to_draw</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">example</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="n">bit</span><span class="p">]):</span>
+        <span class="k">if</span> <span class="n">max_examples</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&gt;</span> <span class="n">max_examples</span><span class="p">:</span>
+            <span class="k">break</span>
+        <span class="n">center</span><span class="p">,</span> <span class="n">radius</span> <span class="o">=</span> <span class="n">example</span>
+        <span class="n">atoms</span><span class="p">,</span> <span class="n">bonds</span><span class="p">,</span> <span class="n">atom_colors</span><span class="p">,</span> <span class="n">bond_colors</span> <span class="o">=</span> <span class="n">get_environment</span><span class="p">(</span>
+            <span class="n">molecule</span><span class="p">,</span> <span class="n">center</span><span class="p">,</span> <span class="n">radius</span>
+        <span class="p">)</span>
+        <span class="n">atoms_to_highlight</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">atoms</span><span class="p">)</span>
+        <span class="n">bonds_to_highlight</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">bonds</span><span class="p">)</span>
+        <span class="n">atoms_to_highlight_colors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">atom_colors</span><span class="p">)</span>
+        <span class="n">bonds_to_highlight_colors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">bond_colors</span><span class="p">)</span>
+        <span class="n">molecules_to_draw</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">molecule</span><span class="p">)</span>
+
+    <span class="n">options</span> <span class="o">=</span> <span class="n">Draw</span><span class="o">.</span><span class="n">rdMolDraw2D</span><span class="o">.</span><span class="n">MolDrawOptions</span><span class="p">()</span>
+    <span class="n">options</span><span class="o">.</span><span class="n">prepareMolsBeforeDrawing</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">options</span><span class="o">.</span><span class="n">fillHighlights</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">return</span> <span class="n">Draw</span><span class="o">.</span><span class="n">MolsToGridImage</span><span class="p">(</span>
+        <span class="n">molecules_to_draw</span><span class="p">,</span>
+        <span class="n">molsPerRow</span><span class="o">=</span><span class="nb">min</span><span class="p">(</span><span class="n">mols_per_row</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">molecules_to_draw</span><span class="p">)),</span>
+        <span class="n">subImgSize</span><span class="o">=</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">200</span><span class="p">),</span>
+        <span class="n">highlightAtomLists</span><span class="o">=</span><span class="n">atoms_to_highlight</span><span class="p">,</span>
+        <span class="n">highlightBondLists</span><span class="o">=</span><span class="n">bonds_to_highlight</span><span class="p">,</span>
+        <span class="n">highlightAtomColors</span><span class="o">=</span><span class="n">atoms_to_highlight_colors</span><span class="p">,</span>
+        <span class="n">highlightBondColors</span><span class="o">=</span><span class="n">bonds_to_highlight_colors</span><span class="p">,</span>
+        <span class="n">drawOptions</span><span class="o">=</span><span class="n">options</span><span class="p">,</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">draw_molecule_and_bit_info_grid</span><span class="p">(</span><span class="n">niacinamide</span><span class="p">,</span> <span class="n">info</span><span class="p">,</span> <span class="mi">1043</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/posts_2022_drawfingerprint_drawfingerprint_25_0.svg" src="../../../_static/images/2022/drawfingerprint/posts_2022_drawfingerprint_drawfingerprint_25_0.svg">
+</div>
+</div>
+<p>Let us also make a variant that will show all on bits, but we keep it to a single example per bit:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">show_all_on_bits</span><span class="p">(</span><span class="n">molecule</span><span class="p">,</span> <span class="n">info</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Draw all on bits"""</span>
+    <span class="n">atoms_to_highlight</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">bonds_to_highlight</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">atoms_to_highlight_colors</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">bonds_to_highlight_colors</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">molecules_to_draw</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">legends</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">info</span><span class="o">.</span><span class="n">keys</span><span class="p">()):</span>
+        <span class="n">center</span><span class="p">,</span> <span class="n">radius</span> <span class="o">=</span> <span class="n">info</span><span class="p">[</span><span class="n">key</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">legends</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Bit </span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">atoms</span><span class="p">,</span> <span class="n">bonds</span><span class="p">,</span> <span class="n">atom_colors</span><span class="p">,</span> <span class="n">bond_colors</span> <span class="o">=</span> <span class="n">get_environment</span><span class="p">(</span>
+            <span class="n">molecule</span><span class="p">,</span> <span class="n">center</span><span class="p">,</span> <span class="n">radius</span>
+        <span class="p">)</span>
+        <span class="n">atoms_to_highlight</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">atoms</span><span class="p">)</span>
+        <span class="n">bonds_to_highlight</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">bonds</span><span class="p">)</span>
+        <span class="n">atoms_to_highlight_colors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">atom_colors</span><span class="p">)</span>
+        <span class="n">bonds_to_highlight_colors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">bond_colors</span><span class="p">)</span>
+        <span class="n">molecules_to_draw</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">molecule</span><span class="p">)</span>
+
+    <span class="n">options</span> <span class="o">=</span> <span class="n">Draw</span><span class="o">.</span><span class="n">rdMolDraw2D</span><span class="o">.</span><span class="n">MolDrawOptions</span><span class="p">()</span>
+    <span class="n">options</span><span class="o">.</span><span class="n">prepareMolsBeforeDrawing</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">options</span><span class="o">.</span><span class="n">fillHighlights</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">return</span> <span class="n">Draw</span><span class="o">.</span><span class="n">MolsToGridImage</span><span class="p">(</span>
+        <span class="n">molecules_to_draw</span><span class="p">,</span>
+        <span class="n">molsPerRow</span><span class="o">=</span><span class="nb">min</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">molecules_to_draw</span><span class="p">)),</span>
+        <span class="n">subImgSize</span><span class="o">=</span><span class="p">(</span><span class="mi">150</span><span class="p">,</span> <span class="mi">150</span><span class="p">),</span>
+        <span class="n">legends</span><span class="o">=</span><span class="n">legends</span><span class="p">,</span>
+        <span class="n">highlightAtomLists</span><span class="o">=</span><span class="n">atoms_to_highlight</span><span class="p">,</span>
+        <span class="n">highlightBondLists</span><span class="o">=</span><span class="n">bonds_to_highlight</span><span class="p">,</span>
+        <span class="n">highlightAtomColors</span><span class="o">=</span><span class="n">atoms_to_highlight_colors</span><span class="p">,</span>
+        <span class="n">highlightBondColors</span><span class="o">=</span><span class="n">bonds_to_highlight_colors</span><span class="p">,</span>
+        <span class="n">drawOptions</span><span class="o">=</span><span class="n">options</span><span class="p">,</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">show_all_on_bits</span><span class="p">(</span><span class="n">niacinamide</span><span class="p">,</span> <span class="n">info</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/posts_2022_drawfingerprint_drawfingerprint_28_0.svg" src="../../../_static/images/2022/drawfingerprint/posts_2022_drawfingerprint_drawfingerprint_28_0.svg">
+</div>
+</div>
+</section>
+<section id="summary">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">Summary</a><a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>The code above can be used to depict <a class="reference external" href="https://www.rdkit.org/docs/GettingStartedInPython.html#morgan-fingerprints-circular-fingerprints">Morgan fingerprint</a> bits together with
+a molecule. This can make it easier to understand what the bit is measuring
+the presence of.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction">Introduction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-drawing-fingerprint-bits">Example: Drawing fingerprint bits</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2022–2026, Anders Lervik.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

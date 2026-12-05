@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Visualising molecules with RDKit and py3Dmol &#8212; andersle.no</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=bd9a686b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/timeline.css?v=ee2987d7" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/style-nbsphinx.css?v=c1d175d7" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'posts/2022/rdkitandpy3dmol/rdkit';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../../_static/light-mode.js?v=3c86763b"></script>
+    <script src="../../../_static/timeago.js?v=ba669d5b"></script>
+    <script src="../../../_static/recent-posts.js?v=f42c1ad9"></script>
+    <script src="../../../_static/math-punctuation.js?v=935b7cd6"></script>
+    <link rel="canonical" href="https://andersle.no/posts/2022/rdkitandpy3dmol/rdkit.html" />
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Categories" href="../../categories.html" />
+    <link rel="prev" title="Highlighting fingerprints with RDKit" href="../drawfingerprint/drawfingerprint.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Dec 05, 2026"/>
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../../../_static/logo.png" class="logo__image only-light" alt=""/>
+    <img src="../../../_static/logo.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">andersle.no</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../about/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../archive.html">
+    Archive
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../categories.html">
+    Categories
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tags.html">
+    Tags
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/andersle/andersleno" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://mybinder.org/v2/gh/andersle/andersleno/main?urlpath=/tree" title="Binder" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="https://mybinder.org/badge_logo.svg" class="icon-link-image" alt="Binder"/></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../about/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../archive.html">
+    Archive
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../categories.html">
+    Categories
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tags.html">
+    Tags
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/andersle/andersleno" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://mybinder.org/v2/gh/andersle/andersleno/main?urlpath=/tree" title="Binder" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="https://mybinder.org/badge_logo.svg" class="icon-link-image" alt="Binder"/></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../2026/2026.html">2026 (2)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../2026/linestyles/linestyles.html">Selecting colours and line styles for figures with several curves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../2026/polyprotic/polyprotic.html">Calculating the pH and titration curves of polyprotic acids</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../2022.html">2022 (5)</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../acid/acid.html">Calculating the pH in weak acids</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../esol/esol.html">Predicting solubilities with molecular descriptors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mo/mo.html">Visualising molecular orbitals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../drawfingerprint/drawfingerprint.html">Highlighting fingerprints with RDKit</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Visualising molecules with RDKit and py3Dmol</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../archive.html" class="nav-link">Archive</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../2022.html" class="nav-link">2022 (5)</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Visualising molecules with RDKit and py3Dmol</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="visualising-molecules-with-rdkit-and-py3dmol">
+<span id="rdkitpy3dmol-rdkitpy3dmol"></span><h1>Visualising molecules with RDKit and py3Dmol<a class="headerlink" href="#visualising-molecules-with-rdkit-and-py3dmol" title="Link to this heading">#</a></h1>
+
+<p class ="text-secondary pb-0 pt-0">
+<a href="../../2026/linestyles/linestyles.html#linestyles-linestyles">&olarr; Newest</a> &vert; <a href="../drawfingerprint/drawfingerprint.html#drawfingerprint-drawfingerprint">Next &rarr;</a></br>
+July 18, 2022 (<time class="timeago" datetime="2022-07-18 18:00:00">2022-07-18 18:00:00</time>) by Anders Lervik &vert; Category: <a href="../../categories.html#category-chemistry">chemistry</a>
+</br>
+Tagged:  <a href="../../tags.html#tag-chemistry"> chemistry</a> &vert;  <a href="../../tags.html#tag-jupyter"> jupyter</a> &vert;  <a href="../../tags.html#tag-molecules"> molecules</a> &vert;  <a href="../../tags.html#tag-py3dmol"> py3dmol</a> &vert;  <a href="../../tags.html#tag-python"> python</a> &vert;  <a href="../../tags.html#tag-rdkit"> rdkit</a>  </p><nav class="contents local" id="contents">
+<ul class="simple">
+<li><p><a class="reference internal" href="#introduction" id="id1">Introduction</a></p></li>
+<li><p><a class="reference internal" href="#a-short-example-caffeine" id="id2">A short example - Caffeine</a></p></li>
+<li><p><a class="reference internal" href="#a-longer-example-explore-molecules" id="id3">A longer example - explore molecules</a></p></li>
+</ul>
+</nav>
+<section id="introduction">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">Introduction</a><a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
+<p><a class="reference external" href="https://pypi.org/project/py3Dmol/">py3Dmol</a> is a very useful widget for
+molecular visualisation in <a class="reference external" href="https://jupyter.org/">jupyter</a>. You
+can add visualisations like this one:</p>
+<iframe src="../../../_static/examples/2022/molecules/mol1.html" height="420px" width="100%" frameBorder="0"></iframe><p>directly in your jupyter notebooks with very little code. I find it
+especially useful together with <a class="reference external" href="https://www.rdkit.org/">RDKit</a> for working with
+molecules and displaying them.</p>
+</section>
+<section id="a-short-example-caffeine">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">A short example - Caffeine</a><a class="headerlink" href="#a-short-example-caffeine" title="Link to this heading">#</a></h2>
+<a class="reference external image-reference" href="https://mybinder.org/v2/gh/andersle/andersleno/main?urlpath=/tree/2022%2Frdkitandpy3dmol%2Fcaffeine.ipynb"><img alt="https://mybinder.org/badge_logo.svg" src="https://mybinder.org/badge_logo.svg" />
+</a>
+<p>This is a short example of using <a class="reference external" href="https://www.rdkit.org/">RDKit</a> together with <a class="reference external" href="https://pypi.org/project/py3Dmol/">py3Dmol</a> for visualising molecules.</p>
+<p>First, import RDKit and py3Dmol. I use <a class="reference external" href="https://www.rdkit.org/docs/Cookbook.html#using-coordgen-library">rdkit.Chem.rdCoordGen</a> since I like the structures RDKit draws based on this.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">rdkit</span><span class="w"> </span><span class="kn">import</span> <span class="n">Chem</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rdkit.Chem</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">AllChem</span><span class="p">,</span>
+    <span class="n">rdCoordGen</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rdkit.Chem.Draw</span><span class="w"> </span><span class="kn">import</span> <span class="n">IPythonConsole</span>
+<span class="n">IPythonConsole</span><span class="o">.</span><span class="n">ipython_useSVG</span><span class="o">=</span><span class="kc">True</span>  <span class="c1"># Use higher quality images for molecules</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">py3Dmol</span>
+</pre></div>
+</div>
+</div>
+<p>Create <a class="reference external" href="https://en.wikipedia.org/wiki/Caffeine">caffeine</a> from smiles and draw the molecule with RDKit:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">caffeine</span> <span class="o">=</span> <span class="n">Chem</span><span class="o">.</span><span class="n">MolFromSmiles</span><span class="p">(</span><span class="s2">"CN1C=NC2=C1C(=O)N(C(=O)N2C)C"</span><span class="p">)</span>
+<span class="n">rdCoordGen</span><span class="o">.</span><span class="n">AddCoords</span><span class="p">(</span><span class="n">caffeine</span><span class="p">)</span>
+<span class="n">caffeine</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="output_area rendered_html docutils container">
+<!--?xml version='1.0' encoding='iso-8859-1'?-->
+<svg version="1.1" baseprofile="full" xmlns="http://www.w3.org/2000/svg" xmlns:rdkit="http://www.rdkit.org/xml" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" width="450px" height="150px" viewbox="0 0 450 150">
+<!-- END OF HEADER -->
+<rect style="opacity:1.0;fill:#FFFFFF;stroke:none" width="450.0" height="150.0" x="0.0" y="0.0"> </rect>
+<path class="bond-0 atom-0 atom-1" d="M 171.9,134.6 L 174.4,122.8" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-0 atom-0 atom-1" d="M 174.4,122.8 L 177.0,111.1" style="fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-1 atom-1 atom-2" d="M 172.4,96.2 L 164.8,87.7" style="fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-1 atom-1 atom-2" d="M 164.8,87.7 L 157.3,79.2" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-2 atom-2 atom-3" d="M 157.3,79.2 L 163.0,69.3" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-2 atom-2 atom-3" d="M 163.0,69.3 L 168.8,59.3" style="fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-2 atom-2 atom-3" d="M 163.2,78.6 L 168.1,70.2" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-2 atom-2 atom-3" d="M 168.1,70.2 L 173.0,61.8" style="fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-3 atom-3 atom-4" d="M 179.7,52.8 L 192.2,55.5" style="fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-3 atom-3 atom-4" d="M 192.2,55.5 L 204.8,58.3" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-4 atom-4 atom-5" d="M 204.8,58.3 L 208.1,90.2" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-4 atom-4 atom-5" d="M 200.4,62.2 L 202.9,87.2" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-5 atom-5 atom-6" d="M 208.1,90.2 L 237.4,103.4" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-6 atom-6 atom-7" d="M 234.8,102.3 L 236.1,115.0" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-6 atom-6 atom-7" d="M 236.1,115.0 L 237.4,127.7" style="fill:none;fill-rule:evenodd;stroke:#FF0000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-6 atom-6 atom-7" d="M 239.6,101.8 L 240.9,114.5" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-6 atom-6 atom-7" d="M 240.9,114.5 L 242.2,127.2" style="fill:none;fill-rule:evenodd;stroke:#FF0000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-7 atom-6 atom-8" d="M 237.4,103.4 L 247.3,96.3" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-7 atom-6 atom-8" d="M 247.3,96.3 L 257.2,89.1" style="fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-8 atom-8 atom-9" d="M 262.6,76.7 L 261.4,64.7" style="fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-8 atom-8 atom-9" d="M 261.4,64.7 L 260.2,52.7" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-9 atom-9 atom-10" d="M 260.5,55.4 L 270.4,48.3" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-9 atom-9 atom-10" d="M 270.4,48.3 L 280.4,41.1" style="fill:none;fill-rule:evenodd;stroke:#FF0000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-9 atom-9 atom-10" d="M 257.7,51.5 L 267.6,44.4" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-9 atom-9 atom-10" d="M 267.6,44.4 L 277.5,37.2" style="fill:none;fill-rule:evenodd;stroke:#FF0000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-10 atom-9 atom-11" d="M 260.2,52.7 L 248.7,47.5" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-10 atom-9 atom-11" d="M 248.7,47.5 L 237.1,42.3" style="fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-11 atom-11 atom-12" d="M 230.1,31.6 L 228.9,19.5" style="fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-11 atom-11 atom-12" d="M 228.9,19.5 L 227.7,7.5" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-12 atom-8 atom-13" d="M 269.7,87.4 L 281.2,92.6" style="fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-12 atom-8 atom-13" d="M 281.2,92.6 L 292.7,97.8" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-13 atom-5 atom-1" d="M 208.1,90.2 L 196.5,95.3" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-13 atom-5 atom-1" d="M 196.5,95.3 L 184.9,100.4" style="fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-14 atom-11 atom-4" d="M 224.7,44.0 L 214.7,51.1" style="fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path class="bond-14 atom-11 atom-4" d="M 214.7,51.1 L 204.8,58.3" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path>
+<path d="M 157.6,79.6 L 157.3,79.2 L 157.5,78.7" style="fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;"></path>
+<path d="M 235.9,102.8 L 237.4,103.4 L 237.9,103.1" style="fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;"></path>
+<path d="M 260.3,53.3 L 260.2,52.7 L 259.6,52.4" style="fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;"></path>
+<path class="atom-1" d="M 175.6 96.4
+L 180.1 103.6
+Q 180.6 104.3, 181.3 105.6
+Q 182.0 106.9, 182.0 107.0
+L 182.0 96.4
+L 183.8 96.4
+L 183.8 110.0
+L 182.0 110.0
+L 177.2 102.1
+Q 176.6 101.2, 176.0 100.1
+Q 175.4 99.1, 175.3 98.7
+L 175.3 110.0
+L 173.5 110.0
+L 173.5 96.4
+L 175.6 96.4
+" fill="#0000FF"></path>
+<path class="atom-3" d="M 170.4 44.6
+L 174.9 51.9
+Q 175.3 52.6, 176.0 53.9
+Q 176.8 55.2, 176.8 55.2
+L 176.8 44.6
+L 178.6 44.6
+L 178.6 58.3
+L 176.7 58.3
+L 171.9 50.4
+Q 171.4 49.4, 170.8 48.4
+Q 170.2 47.3, 170.0 47.0
+L 170.0 58.3
+L 168.3 58.3
+L 168.3 44.6
+L 170.4 44.6
+" fill="#0000FF"></path>
+<path class="atom-7" d="M 234.3 135.4
+Q 234.3 132.1, 236.0 130.3
+Q 237.6 128.5, 240.6 128.5
+Q 243.6 128.5, 245.3 130.3
+Q 246.9 132.1, 246.9 135.4
+Q 246.9 138.7, 245.2 140.6
+Q 243.6 142.5, 240.6 142.5
+Q 237.6 142.5, 236.0 140.6
+Q 234.3 138.8, 234.3 135.4
+M 240.6 141.0
+Q 242.7 141.0, 243.8 139.6
+Q 244.9 138.2, 244.9 135.4
+Q 244.9 132.7, 243.8 131.4
+Q 242.7 130.0, 240.6 130.0
+Q 238.5 130.0, 237.4 131.4
+Q 236.3 132.7, 236.3 135.4
+Q 236.3 138.2, 237.4 139.6
+Q 238.5 141.0, 240.6 141.0
+" fill="#FF0000"></path>
+<path class="atom-8" d="M 260.4 77.8
+L 264.9 85.0
+Q 265.3 85.7, 266.1 87.0
+Q 266.8 88.3, 266.8 88.4
+L 266.8 77.8
+L 268.6 77.8
+L 268.6 91.5
+L 266.7 91.5
+L 261.9 83.5
+Q 261.4 82.6, 260.8 81.6
+Q 260.2 80.5, 260.0 80.2
+L 260.0 91.5
+L 258.3 91.5
+L 258.3 77.8
+L 260.4 77.8
+" fill="#0000FF"></path>
+<path class="atom-10" d="M 280.0 33.9
+Q 280.0 30.6, 281.6 28.8
+Q 283.2 27.0, 286.3 27.0
+Q 289.3 27.0, 290.9 28.8
+Q 292.5 30.6, 292.5 33.9
+Q 292.5 37.2, 290.9 39.1
+Q 289.3 41.0, 286.3 41.0
+Q 283.3 41.0, 281.6 39.1
+Q 280.0 37.2, 280.0 33.9
+M 286.3 39.4
+Q 288.4 39.4, 289.5 38.1
+Q 290.6 36.6, 290.6 33.9
+Q 290.6 31.2, 289.5 29.9
+Q 288.4 28.5, 286.3 28.5
+Q 284.2 28.5, 283.1 29.9
+Q 281.9 31.2, 281.9 33.9
+Q 281.9 36.7, 283.1 38.1
+Q 284.2 39.4, 286.3 39.4
+" fill="#FF0000"></path>
+<path class="atom-11" d="M 227.9 32.6
+L 232.4 39.9
+Q 232.8 40.6, 233.5 41.9
+Q 234.2 43.2, 234.3 43.2
+L 234.3 32.6
+L 236.1 32.6
+L 236.1 46.3
+L 234.2 46.3
+L 229.4 38.4
+Q 228.8 37.5, 228.2 36.4
+Q 227.7 35.3, 227.5 35.0
+L 227.5 46.3
+L 225.7 46.3
+L 225.7 32.6
+L 227.9 32.6
+" fill="#0000FF"></path>
+</svg></div>
+</div>
+<p>Use <a class="reference external" href="https://www.rdkit.org/docs/GettingStartedInPython.html#writing-molecules">RDKit to generate 3D-coordinates</a> for caffeine:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">molecule_to_3d</span><span class="p">(</span><span class="n">molecule</span><span class="p">):</span>
+    <span class="n">mol</span> <span class="o">=</span> <span class="n">Chem</span><span class="o">.</span><span class="n">Mol</span><span class="p">(</span><span class="n">molecule</span><span class="p">)</span>
+    <span class="n">mol</span> <span class="o">=</span> <span class="n">AllChem</span><span class="o">.</span><span class="n">AddHs</span><span class="p">(</span><span class="n">mol</span><span class="p">,</span> <span class="n">addCoords</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">AllChem</span><span class="o">.</span><span class="n">EmbedMolecule</span><span class="p">(</span><span class="n">mol</span><span class="p">)</span>
+    <span class="n">AllChem</span><span class="o">.</span><span class="n">MMFFOptimizeMolecule</span><span class="p">(</span><span class="n">mol</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">mol</span>
+
+<span class="n">caffeine_3d</span> <span class="o">=</span> <span class="n">molecule_to_3d</span><span class="p">(</span><span class="n">caffeine</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>Display the molecule with py3Dmol, using <a class="reference external" href="https://3dmol.csb.pitt.edu/doc/types.html#AtomStyleSpec">stick and sphere</a>:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">view</span> <span class="o">=</span> <span class="n">py3Dmol</span><span class="o">.</span><span class="n">view</span><span class="p">(</span>
+    <span class="n">data</span><span class="o">=</span><span class="n">Chem</span><span class="o">.</span><span class="n">MolToMolBlock</span><span class="p">(</span><span class="n">caffeine_3d</span><span class="p">),</span>  <span class="c1"># Convert the RDKit molecule for py3Dmol</span>
+    <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"stick"</span><span class="p">:</span> <span class="p">{},</span> <span class="s2">"sphere"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"scale"</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">}}</span>
+<span class="p">)</span>
+<span class="n">view</span><span class="o">.</span><span class="n">zoomTo</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area rendered_html docutils container">
+<div id="3dmolviewer_17959534535893216" style="position: relative; width: 640px; height: 480px;">
+        <p id="3dmolwarning_17959534535893216" style="background-color:#ffcccc;color:black">3Dmol.js failed to load for some reason.  Please check your browser console for error messages.<br></p>
+        </div>
+<script>
+
+var loadScriptAsync = function(uri){
+  return new Promise((resolve, reject) => {
+    //this is to ignore the existence of requirejs amd
+    var savedexports, savedmodule;
+    if (typeof exports !== 'undefined') savedexports = exports;
+    else exports = {}
+    if (typeof module !== 'undefined') savedmodule = module;
+    else module = {}
+
+    var tag = document.createElement('script');
+    tag.src = uri;
+    tag.async = true;
+    tag.onload = () => {
+        exports = savedexports;
+        module = savedmodule;
+        resolve();
+    };
+    tag.onerror = () => {
+        exports = savedexports;
+        module = savedmodule;
+        reject(new Error('Unable to load ' + uri));
+    };
+  var firstScriptTag = document.getElementsByTagName('script')[0];
+  firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+});
+};
+
+if(typeof $3Dmolpromise === 'undefined') {
+  $3Dmolpromise = typeof $3Dmol === 'undefined' ? loadScriptAsync("https://cdn.jsdelivr.net/npm/3dmol@3.0.0/build/3Dmol-min.js") : Promise.resolve();
+}
+
+var viewer_17959534535893216 = null;
+var viewer_ready_17959534535893216 = $3Dmolpromise.then(function() {
+
+var warn = document.getElementById("3dmolwarning_17959534535893216");
+if(warn) {
+    warn.parentNode.removeChild(warn);
+}
+viewer_17959534535893216 = $3Dmol.createViewer(document.getElementById("3dmolviewer_17959534535893216"),{backgroundColor:"white"});
+viewer_17959534535893216.addModel("\n     RDKit          3D\n\n 24 25  0  0  0  0  0  0  0  0999 V2000\n    3.2696    0.6456   -0.0089 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.1442   -0.2532   -0.0509 N   0  0  0  0  0  0  0  0  0  0  0  0\n    2.2023   -1.6188   -0.1429 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.9988   -2.1566   -0.1597 N   0  0  0  0  0  0  0  0  0  0  0  0\n    0.1513   -1.0935   -0.0753 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.8232    0.0891   -0.0071 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.1738    1.3496    0.0872 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.7889    2.4100    0.1482 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.2198    1.2405    0.1021 N   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.9515    0.0361    0.0334 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.1861    0.0422    0.0534 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.2212   -1.1493   -0.0572 N   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.8979   -2.4312   -0.1320 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.9997    2.4590    0.1958 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.1976    0.0705   -0.0620 H   0  0  0  0  0  0  0  0  0  0  0  0\n    3.2065    1.3226   -0.8645 H   0  0  0  0  0  0  0  0  0  0  0  0\n    3.2351    1.2029    0.9305 H   0  0  0  0  0  0  0  0  0  0  0  0\n    3.1354   -2.1660   -0.1942 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.6186   -2.9288   -1.0661 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.5902   -3.0478    0.7185 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.9851   -2.3206   -0.1073 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.6261    2.4123    1.0927 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.6541    2.5306   -0.6792 H   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.3761    3.3550    0.2457 H   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0\n  2  3  1  0\n  3  4  2  0\n  4  5  1  0\n  5  6  2  0\n  6  7  1  0\n  7  8  2  0\n  7  9  1  0\n  9 10  1  0\n 10 11  2  0\n 10 12  1  0\n 12 13  1  0\n  9 14  1  0\n  6  2  1  0\n 12  5  1  0\n  1 15  1  0\n  1 16  1  0\n  1 17  1  0\n  3 18  1  0\n 13 19  1  0\n 13 20  1  0\n 13 21  1  0\n 14 22  1  0\n 14 23  1  0\n 14 24  1  0\nM  END\n",undefined,undefined);
+viewer_17959534535893216.setStyle({"stick": {}, "sphere": {"scale": 0.3}});
+viewer_17959534535893216.zoomTo();
+    viewer_17959534535893216.zoomTo();
+viewer_17959534535893216.render();
+return viewer_17959534535893216;
+});
+viewer_ready_17959534535893216.catch(function(error) {
+    var host = document.getElementById("3dmolviewer_17959534535893216");
+    if (host) {
+        var warning = document.getElementById("3dmolwarning_17959534535893216") || document.createElement('p');
+        warning.id = "3dmolwarning_17959534535893216";
+        warning.style.cssText = 'position:absolute;top:0;background:#ffcccc;color:black';
+        warning.textContent = '3Dmol.js failed to initialize: ' + error.message;
+        host.appendChild(warning);
+    }
+    console.error(error);
+});
+</script></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;py3Dmol.view at 0x7e56e17fdfd0&gt;
+</pre></div></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The RDKit molecule is converted
+to a <a class="reference external" href="https://en.wikipedia.org/wiki/Chemical_table_file#Molfile">mol block</a>
+with <a class="reference external" href="https://www.rdkit.org/docs/GettingStartedInPython.html#writing-molecules">Chem.MolToMolBlock</a>
+before passing it to py3Dmol. This method is also very useful for generating initial
+configurations for other programs, for instance, <a class="reference external" href="https://pyscf.org/">pyscf</a>.</p>
+</div>
+</section>
+<section id="a-longer-example-explore-molecules">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">A longer example - explore molecules</a><a class="headerlink" href="#a-longer-example-explore-molecules" title="Link to this heading">#</a></h2>
+<a class="reference external image-reference" href="https://mybinder.org/v2/gh/andersle/andersleno/main?urlpath=/tree/2022%2Frdkitandpy3dmol%2Fexplore.ipynb"><img alt="https://mybinder.org/badge_logo.svg" src="https://mybinder.org/badge_logo.svg" />
+</a>
+<p>In this notebook, I use <a class="reference external" href="https://ipywidgets.readthedocs.io/en/stable/">ipywidgets</a> to create an interactive molecule explorer. This can, for instance, be useful if we have a data set containing a lot of molecules and we want to visualise the molecules.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">io</span><span class="w"> </span><span class="kn">import</span> <span class="n">StringIO</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rdkit</span><span class="w"> </span><span class="kn">import</span> <span class="n">Chem</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rdkit.Chem</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">AllChem</span><span class="p">,</span>
+    <span class="n">rdCoordGen</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rdkit.Chem.Draw</span><span class="w"> </span><span class="kn">import</span> <span class="n">IPythonConsole</span>
+
+<span class="n">IPythonConsole</span><span class="o">.</span><span class="n">ipython_useSVG</span> <span class="o">=</span> <span class="kc">True</span>  <span class="c1"># Use higher quality images for molecules</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">py3Dmol</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ipywidgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">interact</span><span class="p">,</span> <span class="n">Dropdown</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data_set</span> <span class="o">=</span> <span class="n">StringIO</span><span class="p">(</span>
+<span class="w">    </span><span class="sd">"""names,smiles</span>
+<span class="sd">Amygdalin,N#CC(OC1OC(COC2OC(CO)C(O)C(O)C2O)C(O)C(O)C1O)c1ccccc1</span>
+<span class="sd">Fenfuram,Cc1occc1C(=O)Nc1ccccc1</span>
+<span class="sd">citral,CC(C)=CCCC(C)=CC=O</span>
+<span class="sd">Picene,c1ccc2c(c1)ccc1c2ccc2c3ccccc3ccc21</span>
+<span class="sd">Thiophene,c1ccsc1</span>
+<span class="sd">benzothiazole,c1ccc2scnc2c1</span>
+<span class="sd">"2,2,4,6,6'-PCB",Clc1cc(Cl)c(-c2c(Cl)cccc2Cl)c(Cl)c1</span>
+<span class="sd">Estradiol,CC12CCC3c4ccc(O)cc4CCC3C1CCC2O</span>
+<span class="sd">Dieldrin,ClC1=C(Cl)C2(Cl)C3C4CC(C5OC45)C3C1(Cl)C2(Cl)Cl</span>
+<span class="sd">Rotenone,C=C(C)C1Cc2c(ccc3c2OC2COc4cc(OC)c(OC)cc4C2C3=O)O1</span>
+<span class="sd">2-pyrrolidone,O=C1CCCN1</span>
+<span class="sd">2-Chloronapthalene,Clc1ccc2ccccc2c1</span>
+<span class="sd">1-Pentene ,C=CCCC</span>
+<span class="sd">Primidone,CCC1(c2ccccc2)C(=O)NCNC1=O</span>
+<span class="sd">Tetradecane,CCCCCCCCCCCCCC</span>
+<span class="sd">2-Chloropropane,CC(C)Cl</span>
+<span class="sd">2-Methylbutanol,CCC(C)CO</span>
+<span class="sd">Benzonitrile,N#Cc1ccccc1</span>
+<span class="sd">Diazinon,CCOP(=S)(OCC)Oc1cc(C)nc(C(C)C)n1</span>
+<span class="sd">2-Undecanol,CCCCCCCCCC(C)O"""</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">table</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">data_set</span><span class="p">)</span>
+<span class="n">table</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="output_area rendered_html docutils container">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>names</th>
+      <th>smiles</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Amygdalin</td>
+      <td>N#CC(OC1OC(COC2OC(CO)C(O)C(O)C2O)C(O)C(O)C1O)c...</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Fenfuram</td>
+      <td>Cc1occc1C(=O)Nc1ccccc1</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>citral</td>
+      <td>CC(C)=CCCC(C)=CC=O</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>Picene</td>
+      <td>c1ccc2c(c1)ccc1c2ccc2c3ccccc3ccc21</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>Thiophene</td>
+      <td>c1ccsc1</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>benzothiazole</td>
+      <td>c1ccc2scnc2c1</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>2,2,4,6,6'-PCB</td>
+      <td>Clc1cc(Cl)c(-c2c(Cl)cccc2Cl)c(Cl)c1</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>Estradiol</td>
+      <td>CC12CCC3c4ccc(O)cc4CCC3C1CCC2O</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>Dieldrin</td>
+      <td>ClC1=C(Cl)C2(Cl)C3C4CC(C5OC45)C3C1(Cl)C2(Cl)Cl</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>Rotenone</td>
+      <td>C=C(C)C1Cc2c(ccc3c2OC2COc4cc(OC)c(OC)cc4C2C3=O)O1</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>2-pyrrolidone</td>
+      <td>O=C1CCCN1</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>2-Chloronapthalene</td>
+      <td>Clc1ccc2ccccc2c1</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>1-Pentene</td>
+      <td>C=CCCC</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>Primidone</td>
+      <td>CCC1(c2ccccc2)C(=O)NCNC1=O</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>Tetradecane</td>
+      <td>CCCCCCCCCCCCCC</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>2-Chloropropane</td>
+      <td>CC(C)Cl</td>
+    </tr>
+    <tr>
+      <th>16</th>
+      <td>2-Methylbutanol</td>
+      <td>CCC(C)CO</td>
+    </tr>
+    <tr>
+      <th>17</th>
+      <td>Benzonitrile</td>
+      <td>N#Cc1ccccc1</td>
+    </tr>
+    <tr>
+      <th>18</th>
+      <td>Diazinon</td>
+      <td>CCOP(=S)(OCC)Oc1cc(C)nc(C(C)C)n1</td>
+    </tr>
+    <tr>
+      <th>19</th>
+      <td>2-Undecanol</td>
+      <td>CCCCCCCCCC(C)O</td>
+    </tr>
+  </tbody>
+</table>
+</div></div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">molecule_to_3d</span><span class="p">(</span><span class="n">molecule</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Add 3D coordinates for RDKit molecules."""</span>
+    <span class="n">mol</span> <span class="o">=</span> <span class="n">Chem</span><span class="o">.</span><span class="n">Mol</span><span class="p">(</span><span class="n">molecule</span><span class="p">)</span>
+    <span class="n">mol</span> <span class="o">=</span> <span class="n">AllChem</span><span class="o">.</span><span class="n">AddHs</span><span class="p">(</span><span class="n">mol</span><span class="p">,</span> <span class="n">addCoords</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">AllChem</span><span class="o">.</span><span class="n">EmbedMolecule</span><span class="p">(</span><span class="n">mol</span><span class="p">)</span>
+    <span class="n">AllChem</span><span class="o">.</span><span class="n">MMFFOptimizeMolecule</span><span class="p">(</span><span class="n">mol</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">mol</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">molecules_from_smiles</span><span class="p">(</span><span class="n">smiles</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Generate RDKit molecules from smiles."""</span>
+    <span class="n">molecules</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">smilei</span> <span class="ow">in</span> <span class="n">smiles</span><span class="p">:</span>
+        <span class="n">mol</span> <span class="o">=</span> <span class="n">Chem</span><span class="o">.</span><span class="n">MolFromSmiles</span><span class="p">(</span><span class="n">smilei</span><span class="p">)</span>
+        <span class="n">rdCoordGen</span><span class="o">.</span><span class="n">AddCoords</span><span class="p">(</span><span class="n">mol</span><span class="p">)</span>
+        <span class="n">molecules</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">mol</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">molecules</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">names</span> <span class="o">=</span> <span class="n">table</span><span class="p">[</span><span class="s2">"names"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
+<span class="n">smiles</span> <span class="o">=</span> <span class="n">table</span><span class="p">[</span><span class="s2">"smiles"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
+
+<span class="n">molecules</span> <span class="o">=</span> <span class="n">molecules_from_smiles</span><span class="p">(</span><span class="n">smiles</span><span class="p">)</span>
+<span class="n">molecules_3d</span> <span class="o">=</span> <span class="p">[</span><span class="n">molecule_to_3d</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">molecules</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<p>Create a <a class="reference external" href="https://ipywidgets.readthedocs.io/en/stable/examples/Widget%20List.html#Dropdown">Dropdown</a> selector for the 2D structure of the molecules:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">view_2d</span><span class="p">(</span><span class="n">molecule</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">molecule</span>
+
+
+<span class="n">molecules_options</span> <span class="o">=</span> <span class="p">[(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">molecules</span><span class="p">)]</span>
+
+<span class="n">dropdown</span> <span class="o">=</span> <span class="n">Dropdown</span><span class="p">(</span>
+    <span class="n">options</span><span class="o">=</span><span class="n">molecules_options</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">molecules</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">description</span><span class="o">=</span><span class="s2">"Molecule:"</span>
+<span class="p">)</span>
+
+<span class="n">interact</span><span class="p">(</span>
+    <span class="n">view_2d</span><span class="p">,</span>
+    <span class="n">molecule</span><span class="o">=</span><span class="n">dropdown</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;function __main__.view_2d(molecule)&gt;
+</pre></div></div>
+</div>
+<p>Create a <a class="reference external" href="https://ipywidgets.readthedocs.io/en/stable/examples/Widget%20List.html#Dropdown">Dropdown</a> selector for the 3D structure of the molecules:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">view_3d</span><span class="p">(</span><span class="n">molecule</span><span class="p">):</span>
+    <span class="n">view</span> <span class="o">=</span> <span class="n">py3Dmol</span><span class="o">.</span><span class="n">view</span><span class="p">(</span>
+        <span class="n">data</span><span class="o">=</span><span class="n">Chem</span><span class="o">.</span><span class="n">MolToMolBlock</span><span class="p">(</span><span class="n">molecule</span><span class="p">),</span>  <span class="c1"># Convert the RDKit molecule for py3Dmol</span>
+        <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s2">"stick"</span><span class="p">:</span> <span class="p">{},</span> <span class="s2">"sphere"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"scale"</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">}}</span>
+    <span class="p">)</span>
+    <span class="n">view</span><span class="o">.</span><span class="n">zoomTo</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">view</span>
+
+
+<span class="n">molecules_options</span> <span class="o">=</span> <span class="p">[(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">molecules_3d</span><span class="p">)]</span>
+
+<span class="n">dropdown</span> <span class="o">=</span> <span class="n">Dropdown</span><span class="p">(</span>
+    <span class="n">options</span><span class="o">=</span><span class="n">molecules_options</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">molecules_3d</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">description</span><span class="o">=</span><span class="s2">"Molecule:"</span>
+<span class="p">)</span>
+
+<span class="n">interact</span><span class="p">(</span>
+    <span class="n">view_3d</span><span class="p">,</span>
+    <span class="n">molecule</span><span class="o">=</span><span class="n">dropdown</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;function __main__.view_3d(molecule)&gt;
+</pre></div></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The interactive part is not shown in the output above.
+It can be found in the binder notebook:</p>
+<a class="reference external image-reference" href="https://mybinder.org/v2/gh/andersle/andersleno/main?urlpath=/tree/2022%2Frdkitandpy3dmol%2Fexplore.ipynb"><img alt="https://mybinder.org/badge_logo.svg" src="https://mybinder.org/badge_logo.svg" />
+</a>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction">Introduction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-short-example-caffeine">A short example - Caffeine</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-longer-example-explore-molecules">A longer example - explore molecules</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2022–2026, Anders Lervik.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

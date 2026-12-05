@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Calculating the pH in weak acids &#8212; andersle.no</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=bd9a686b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/timeline.css?v=ee2987d7" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/style-nbsphinx.css?v=c1d175d7" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'posts/2022/acid/acid';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../../_static/light-mode.js?v=3c86763b"></script>
+    <script src="../../../_static/timeago.js?v=ba669d5b"></script>
+    <script src="../../../_static/recent-posts.js?v=f42c1ad9"></script>
+    <script src="../../../_static/math-punctuation.js?v=935b7cd6"></script>
+    <link rel="canonical" href="https://andersle.no/posts/2022/acid/acid.html" />
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Predicting solubilities with molecular descriptors" href="../esol/esol.html" />
+    <link rel="prev" title="2022 (5)" href="../2022.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Dec 05, 2026"/>
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../../../_static/logo.png" class="logo__image only-light" alt=""/>
+    <img src="../../../_static/logo.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">andersle.no</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../about/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../archive.html">
+    Archive
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../categories.html">
+    Categories
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tags.html">
+    Tags
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/andersle/andersleno" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://mybinder.org/v2/gh/andersle/andersleno/main?urlpath=/tree" title="Binder" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="https://mybinder.org/badge_logo.svg" class="icon-link-image" alt="Binder"/></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../about/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../archive.html">
+    Archive
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../categories.html">
+    Categories
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tags.html">
+    Tags
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/andersle/andersleno" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://mybinder.org/v2/gh/andersle/andersleno/main?urlpath=/tree" title="Binder" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="https://mybinder.org/badge_logo.svg" class="icon-link-image" alt="Binder"/></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../2026/2026.html">2026 (2)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../2026/linestyles/linestyles.html">Selecting colours and line styles for figures with several curves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../2026/polyprotic/polyprotic.html">Calculating the pH and titration curves of polyprotic acids</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../2022.html">2022 (5)</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Calculating the pH in weak acids</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../esol/esol.html">Predicting solubilities with molecular descriptors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mo/mo.html">Visualising molecular orbitals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../drawfingerprint/drawfingerprint.html">Highlighting fingerprints with RDKit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rdkitandpy3dmol/rdkit.html">Visualising molecules with RDKit and py3Dmol</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../archive.html" class="nav-link">Archive</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../2022.html" class="nav-link">2022 (5)</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Calculating the pH in weak acids</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="calculating-the-ph-in-weak-acids">
+<span id="acid-acid"></span><h1>Calculating the pH in weak acids<a class="headerlink" href="#calculating-the-ph-in-weak-acids" title="Link to this heading">#</a></h1>
+
+<p class ="text-secondary pb-0 pt-0">
+<a href="../esol/esol.html#esol-esol">&larr; Previous</a> &vert; <a href="../../2026/polyprotic/polyprotic.html#polyprotic-polyprotic">Next &rarr;</a></br>
+August 02, 2022 (<time class="timeago" datetime="2022-08-02 18:00:00">2022-08-02 18:00:00</time>) by Anders Lervik &vert; Category: <a href="../../categories.html#category-chemistry">chemistry</a>
+</br>
+Tagged:  <a href="../../tags.html#tag-acids"> acids</a> &vert;  <a href="../../tags.html#tag-chemistry"> chemistry</a> &vert;  <a href="../../tags.html#tag-jupyter"> jupyter</a> &vert;  <a href="../../tags.html#tag-python"> python</a>  </p><nav class="contents local" id="contents">
+<ul class="simple">
+<li><p><a class="reference internal" href="#introduction" id="id1">Introduction</a></p></li>
+<li><p><a class="reference internal" href="#calculating-the-ph-in-a-weak-acid" id="id2">Calculating the pH in a weak acid</a></p>
+<ul>
+<li><p><a class="reference internal" href="#solving-the-approximate-equation" id="id3">Solving the approximate equation</a></p></li>
+<li><p><a class="reference internal" href="#solving-the-full-equation" id="id4">Solving the full equation</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#comparing-the-solutions" id="id5">Comparing the solutions</a></p></li>
+<li><p><a class="reference internal" href="#discovering-the-rules-by-a-decision-tree" id="id6">Discovering the “rules” by a decision tree</a></p></li>
+<li><p><a class="reference internal" href="#summary" id="id7">Summary</a></p></li>
+</ul>
+</nav>
+<section id="introduction">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">Introduction</a><a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
+<p>If you have taken a chemistry course, you have probably calculated
+the pH in a weak acid. A typical problem is: What is the
+pH in a solution of the weak acid HA (with concentration C) in water?
+The solution can then be found by solving,</p>
+<div class="math notranslate nohighlight">
+\[K_\text{a} = \frac{x^2}{C - x}\]</div>
+<p>where <span class="math notranslate nohighlight">\(K_\text{a}\)</span> is the
+<a class="reference external" href="https://en.wikipedia.org/wiki/Acid_dissociation_constant">acid dissociation constant</a>,
+and <span class="math notranslate nohighlight">\(x\)</span> is the (unknown) concentration of hydrogen ions.
+We assume here that we do not have to take the
+<a class="reference external" href="https://en.wikipedia.org/wiki/Self-ionization_of_water">autoionisation of water</a>
+into consideration, but when is this true? I will check this with some
+calculations here.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>To give you the answer right now: Solve the equation given above.
+If the pH is 6 or smaller, this is good enough.
+If the pH is above 6, solve the more complex equations given below.</p>
+</div>
+</section>
+<section id="calculating-the-ph-in-a-weak-acid">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">Calculating the pH in a weak acid</a><a class="headerlink" href="#calculating-the-ph-in-a-weak-acid" title="Link to this heading">#</a></h2>
+<a class="reference external image-reference" href="https://mybinder.org/v2/gh/andersle/andersleno/main?urlpath=/tree/2022%2Facid%2Facid.ipynb"><img alt="https://mybinder.org/badge_logo.svg" src="https://mybinder.org/badge_logo.svg" />
+</a>
+<p>I consider the dissociation of the weak acid HA:</p>
+<div class="math notranslate nohighlight">
+\[\text{HA} \rightleftharpoons \text{H}^+ + \text{A}^-.\]</div>
+<p>We have the following equations:</p>
+<ul class="simple">
+<li><p>The equilibrium constant for the acid dissociation: <span class="math notranslate nohighlight">\(K_\text{a} = \frac{[\text{H}^+] [\text{A}^-]}{[\text{HA}]}\)</span>.</p></li>
+<li><p>The equilibrium constant for autoionisation of water: <span class="math notranslate nohighlight">\(K_\text{w} =  [\text{H}^+] [\text{OH}^-]\)</span>.</p></li>
+<li><p>The mass balance (based on element A): <span class="math notranslate nohighlight">\([\text{HA}]_0 = [\text{HA}] + [\text{A}^-]\)</span>, where <span class="math notranslate nohighlight">\([\text{HA}]_0\)</span> is the initial concentration of HA.</p></li>
+<li><p>The electroneutrality: <span class="math notranslate nohighlight">\([\text{H}^+] = [\text{A}^-] + [\text{OH}^-]\)</span>.</p></li>
+</ul>
+<p>We can rewrite the electroneutrality as <span class="math notranslate nohighlight">\([\text{A}^-] = [\text{H}^+] - \frac{K_\text{w}}{[\text{H}^+]}\)</span>, combine it with the mass balance and the equilibrium constant to get:</p>
+<div class="math notranslate nohighlight">
+\[K_\text{a} = \frac{[\text{H}^+] \left( [\text{H}^+] - \frac{K_\text{w}}{[\text{H}^+]}\right)}{[\text{HA}]_0 - \left([\text{H}^+] - \frac{K_\text{w}}{[\text{H}^+]} \right)},\]</div>
+<p>which is an equation with one unknown (<span class="math notranslate nohighlight">\([\text{H}^+]\)</span>) we can solve.</p>
+<p>We can also recover the usual <a class="reference external" href="https://en.wikipedia.org/wiki/RICE_chart">General Chemistry 101 formula</a> by assuming that <span class="math notranslate nohighlight">\([\text{H}^+]^2 \gg K_\text{w}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[K_\text{a} \approx \frac{[\text{H}^+]^2}{[\text{HA}]_0 - [\text{H}^+]}.\]</div>
+<section id="solving-the-approximate-equation">
+<h3><a class="toc-backref" href="#id3" role="doc-backlink">Solving the approximate equation</a><a class="headerlink" href="#solving-the-approximate-equation" title="Link to this heading">#</a></h3>
+<p>The approximate equation is a quadratic equation, <span class="math notranslate nohighlight">\([\text{H}^+]^2 + [\text{H}^+] K_\text{a} - K_\text{a} [\text{HA}]_0 = 0\)</span>, and we can solve it by:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nd">@np</span><span class="o">.</span><span class="n">vectorize</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">calculate_ph_approximate</span><span class="p">(</span><span class="n">c_ha_zero</span><span class="p">,</span> <span class="n">ka</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Solve the approximate equation"""</span>
+    <span class="n">poly</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="n">ka</span><span class="p">,</span> <span class="o">-</span><span class="n">ka</span> <span class="o">*</span> <span class="n">c_ha_zero</span><span class="p">]</span>
+    <span class="n">discriminant</span> <span class="o">=</span> <span class="n">poly</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">-</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">poly</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">poly</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">discriminant</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"No positive roots!"</span><span class="p">)</span>
+    <span class="c1"># Calculate the positive root:</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="p">(</span><span class="o">-</span><span class="n">poly</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">discriminant</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">poly</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="k">return</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>Let us try this for <a class="reference external" href="https://chem.libretexts.org/Bookshelves/General_Chemistry/Map%3A_Principles_of_Modern_Chemistry_(Oxtoby_et_al.)/Unit_4%3A_Equilibrium_in_Chemical_Reactions/15%3A_AcidBase_Equilibria/15.9%3A_A_Deeper_Look_-_Exact_Treatment_of_Acid-Base_Equilibria">Example 15.9.2 from Principles of modern chemistry</a> (where the pH is calculated to be 6.65):</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">calculate_ph_approximate</span><span class="p">(</span><span class="mf">0.001</span><span class="p">,</span> <span class="mf">4.0e-11</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+array(6.69901343)
+</pre></div></div>
+</div>
+<p>The approximate solution is not spot on here, but it is pretty close.</p>
+</section>
+<section id="solving-the-full-equation">
+<h3><a class="toc-backref" href="#id4" role="doc-backlink">Solving the full equation</a><a class="headerlink" href="#solving-the-full-equation" title="Link to this heading">#</a></h3>
+<p>The full equation can be rewritten as a cubic equation:</p>
+<div class="math notranslate nohighlight">
+\[[\text{H}^+]^3 + [\text{H}^+]^2 K_\text{a} - [\text{H}^+] \left(K_\text{w} + K_\text{a} [\text{HA}]_0\right) - K_\text{w}K_\text{a} = 0.\]</div>
+<p>According to <a class="reference external" href="https://en.wikipedia.org/wiki/Descartes%27_rule_of_signs#Example:_real_roots">Descartes’ rule</a> this equation will have exactly one positive root. We can also use the base constant:</p>
+<div class="math notranslate nohighlight">
+\[[\text{OH}^-]^3 + [\text{OH}^-]^2 \left(K_\text{b} + [\text{HA}]_0 \right) - [\text{OH}^-] K_\text{w} - K_\text{w}K_\text{b} = 0.\]</div>
+<p>I will use the first equation and solve for <span class="math notranslate nohighlight">\([\text{H}^+]\)</span>, but if there are some issues with the solution, I will use the equation for <span class="math notranslate nohighlight">\([\text{OH}^-]\)</span>. To check if there are some issues, I define two simple checks below:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">check_solution_acid</span><span class="p">(</span><span class="n">c_ha_zero</span><span class="p">,</span> <span class="n">ka</span><span class="p">,</span> <span class="n">kw</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">print_warning</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Do some checks for the solution."""</span>
+    <span class="n">c_OH</span> <span class="o">=</span> <span class="n">kw</span> <span class="o">/</span> <span class="n">x</span>
+    <span class="n">c_A</span> <span class="o">=</span> <span class="n">x</span> <span class="o">-</span> <span class="n">c_OH</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">if</span> <span class="n">c_A</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">print_warning</span><span class="p">:</span>
+            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unphysical [A-] = </span><span class="si">{</span><span class="n">c_A</span><span class="si">}</span><span class="s2"> for </span><span class="si">{</span><span class="n">c_ha_zero</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">ka</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">w</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="n">c_HA</span> <span class="o">=</span> <span class="n">c_ha_zero</span> <span class="o">-</span> <span class="n">c_A</span>
+    <span class="k">if</span> <span class="n">c_HA</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">print_warning</span><span class="p">:</span>
+            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unphysical [HA] = </span><span class="si">{</span><span class="n">c_HA</span><span class="si">}</span><span class="s2"> for </span><span class="si">{</span><span class="n">c_ha_zero</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">ka</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">w</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="n">ka_</span> <span class="o">=</span> <span class="n">x</span> <span class="o">*</span> <span class="n">c_A</span> <span class="o">/</span> <span class="n">c_HA</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">ka_</span><span class="p">,</span> <span class="n">ka</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">print_warning</span><span class="p">:</span>
+            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Solution is inconsistent for </span><span class="si">{</span><span class="n">c_ha_zero</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">ka_</span><span class="si">}</span><span class="s2"> != </span><span class="si">{</span><span class="n">ka</span><span class="si">}</span><span class="s2">"</span>
+            <span class="p">)</span>
+        <span class="n">w</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">w</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">check_solution_base</span><span class="p">(</span><span class="n">c_ha_zero</span><span class="p">,</span> <span class="n">ka</span><span class="p">,</span> <span class="n">kw</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">print_warning</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Do some checks for the solution."""</span>
+    <span class="n">c_H</span> <span class="o">=</span> <span class="n">kw</span> <span class="o">/</span> <span class="n">x</span>
+    <span class="n">c_A</span> <span class="o">=</span> <span class="n">c_H</span> <span class="o">-</span> <span class="n">x</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">if</span> <span class="n">c_A</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">print_warning</span><span class="p">:</span>
+            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unphysical [A-] = </span><span class="si">{</span><span class="n">c_A</span><span class="si">}</span><span class="s2"> for </span><span class="si">{</span><span class="n">c_ha_zero</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">ka</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">w</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="n">c_HA</span> <span class="o">=</span> <span class="n">c_ha_zero</span> <span class="o">-</span> <span class="n">c_A</span>
+    <span class="k">if</span> <span class="n">c_HA</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">print_warning</span><span class="p">:</span>
+            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unphysical [HA] = </span><span class="si">{</span><span class="n">c_HA</span><span class="si">}</span><span class="s2"> for </span><span class="si">{</span><span class="n">c_ha_zero</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">ka</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">w</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="n">kb</span> <span class="o">=</span> <span class="n">kw</span> <span class="o">/</span> <span class="n">ka</span>
+    <span class="n">kb_</span> <span class="o">=</span> <span class="n">x</span> <span class="o">*</span> <span class="n">c_HA</span> <span class="o">/</span> <span class="n">c_A</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">kb_</span><span class="p">,</span> <span class="n">kb</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">print_warning</span><span class="p">:</span>
+            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Solution is inconsistent for </span><span class="si">{</span><span class="n">c_ha_zero</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">kb_</span><span class="si">}</span><span class="s2"> != </span><span class="si">{</span><span class="n">kb</span><span class="si">}</span><span class="s2">"</span>
+            <span class="p">)</span>
+        <span class="n">w</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">w</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nd">@np</span><span class="o">.</span><span class="n">vectorize</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">calculate_ph_full</span><span class="p">(</span><span class="n">c_ha_zero</span><span class="p">,</span> <span class="n">ka</span><span class="p">,</span> <span class="n">kw</span><span class="o">=</span><span class="mf">1e-14</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Solve the full equation"""</span>
+    <span class="n">poly_h</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="n">ka</span><span class="p">,</span> <span class="o">-</span><span class="p">(</span><span class="n">kw</span> <span class="o">+</span> <span class="n">ka</span> <span class="o">*</span> <span class="n">c_ha_zero</span><span class="p">),</span> <span class="o">-</span><span class="n">ka</span> <span class="o">*</span> <span class="n">kw</span><span class="p">]</span>
+    <span class="n">roots_h</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">roots</span><span class="p">(</span><span class="n">poly_h</span><span class="p">)</span>
+    <span class="c1"># Select the positive solution:</span>
+    <span class="n">x_h</span> <span class="o">=</span> <span class="n">roots_h</span><span class="p">[</span><span class="n">roots_h</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+    <span class="c1"># Do some checks:</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">check_solution_acid</span><span class="p">(</span><span class="n">c_ha_zero</span><span class="p">,</span> <span class="n">ka</span><span class="p">,</span> <span class="n">kw</span><span class="p">,</span> <span class="n">x_h</span><span class="p">,</span> <span class="n">print_warning</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">w</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>  <span class="c1"># Fix problems by solving the base equation:</span>
+        <span class="n">kb</span> <span class="o">=</span> <span class="n">kw</span> <span class="o">/</span> <span class="n">ka</span>
+        <span class="n">poly_oh</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="p">(</span><span class="n">c_ha_zero</span> <span class="o">+</span> <span class="n">kb</span><span class="p">),</span> <span class="o">-</span><span class="n">kw</span><span class="p">,</span> <span class="o">-</span><span class="n">kb</span> <span class="o">*</span> <span class="n">kw</span><span class="p">]</span>
+        <span class="n">roots_oh</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">roots</span><span class="p">(</span><span class="n">poly_oh</span><span class="p">)</span>
+        <span class="n">x_oh</span> <span class="o">=</span> <span class="n">roots_oh</span><span class="p">[</span><span class="n">roots_oh</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">x_h</span> <span class="o">=</span> <span class="n">kw</span> <span class="o">/</span> <span class="n">x_oh</span>
+        <span class="n">check_solution_base</span><span class="p">(</span><span class="n">c_ha_zero</span><span class="p">,</span> <span class="n">ka</span><span class="p">,</span> <span class="n">kw</span><span class="p">,</span> <span class="n">x_oh</span><span class="p">,</span> <span class="n">print_warning</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">return</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">x_h</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>I will also try this method for <a class="reference external" href="https://chem.libretexts.org/Bookshelves/General_Chemistry/Map%3A_Principles_of_Modern_Chemistry_(Oxtoby_et_al.)/Unit_4%3A_Equilibrium_in_Chemical_Reactions/15%3A_AcidBase_Equilibria/15.9%3A_A_Deeper_Look_-_Exact_Treatment_of_Acid-Base_Equilibria">Example 15.9.2 from Principles of modern chemistry</a> (where the pH is calculated to be 6.65):</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">calculate_ph_full</span><span class="p">(</span><span class="mf">0.001</span><span class="p">,</span> <span class="mf">4.0e-11</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+array(6.65054607)
+</pre></div></div>
+</div>
+<p>Ah, this is a more accurate result! I will run some more comparisons below.</p>
+</section>
+</section>
+<section id="comparing-the-solutions">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">Comparing the solutions</a><a class="headerlink" href="#comparing-the-solutions" title="Link to this heading">#</a></h2>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">pyplot</span> <span class="k">as</span> <span class="n">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mpl</span>
+
+<span class="o">%</span><span class="k">matplotlib</span> inline
+
+<span class="n">mpl</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s2">"ytick.minor.visible"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="n">mpl</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s2">"xtick.minor.visible"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">set_theme</span><span class="p">(</span><span class="n">style</span><span class="o">=</span><span class="s2">"ticks"</span><span class="p">,</span> <span class="n">context</span><span class="o">=</span><span class="s2">"talk"</span><span class="p">,</span> <span class="n">palette</span><span class="o">=</span><span class="s2">"colorblind"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ka</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1e-2</span><span class="p">,</span> <span class="mf">1e-4</span><span class="p">,</span> <span class="mf">1e-8</span><span class="p">,</span> <span class="mf">1e-10</span><span class="p">]</span>
+<span class="n">concentrations</span> <span class="o">=</span> <span class="mf">10.0</span> <span class="o">**</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="o">-</span><span class="mi">12</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span>
+    <span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">ncols</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span>
+<span class="p">)</span>
+
+<span class="k">for</span> <span class="n">kai</span><span class="p">,</span> <span class="n">axi</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">ka</span><span class="p">,</span> <span class="n">axes</span><span class="p">):</span>
+    <span class="n">ph_approx</span> <span class="o">=</span> <span class="n">calculate_ph_approximate</span><span class="p">(</span><span class="n">concentrations</span><span class="p">,</span> <span class="n">kai</span><span class="p">)</span>
+    <span class="n">ph_full</span> <span class="o">=</span> <span class="n">calculate_ph_full</span><span class="p">(</span><span class="n">concentrations</span><span class="p">,</span> <span class="n">kai</span><span class="p">)</span>
+    <span class="n">axi</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">concentrations</span><span class="p">),</span> <span class="n">ph_approx</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Approximate"</span><span class="p">)</span>
+    <span class="n">axi</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">concentrations</span><span class="p">),</span> <span class="n">ph_full</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Full solution"</span><span class="p">)</span>
+    <span class="n">axi</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"pC"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="sa">f</span><span class="s2">"pKa = </span><span class="si">{</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">kai</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">ylabel</span><span class="o">=</span><span class="s2">"pH"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">despine</span><span class="p">(</span><span class="n">fig</span><span class="o">=</span><span class="n">fig</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/posts_2022_acid_acid_15_0.png" src="../../../_static/images/2022/acid/posts_2022_acid_acid_15_0.png">
+</div>
+</div>
+<p>We do get some errors for low concentrations here. Let us investigate a grid of points:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ka</span> <span class="o">=</span> <span class="mf">10.0</span> <span class="o">**</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="o">-</span><span class="mi">14</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">)</span>
+<span class="n">concentrations</span> <span class="o">=</span> <span class="mf">10.0</span> <span class="o">**</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="o">-</span><span class="mi">14</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">)</span>
+<span class="n">ka_grid</span><span class="p">,</span> <span class="n">conc_grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">ka</span><span class="p">,</span> <span class="n">concentrations</span><span class="p">)</span>
+<span class="n">ph_approx</span> <span class="o">=</span> <span class="n">calculate_ph_approximate</span><span class="p">(</span><span class="n">conc_grid</span><span class="p">,</span> <span class="n">ka_grid</span><span class="p">)</span>
+<span class="n">ph_full</span> <span class="o">=</span> <span class="n">calculate_ph_full</span><span class="p">(</span><span class="n">conc_grid</span><span class="p">,</span> <span class="n">ka_grid</span><span class="p">)</span>
+<span class="n">error_grid</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">ph_approx</span> <span class="o">-</span> <span class="n">ph_full</span><span class="p">)</span> <span class="o">/</span> <span class="nb">abs</span><span class="p">(</span><span class="n">ph_full</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+<span class="n">im</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">contourf</span><span class="p">(</span>
+    <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">conc_grid</span><span class="p">),</span>
+    <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">ka_grid</span><span class="p">),</span>
+    <span class="n">error_grid</span> <span class="o">*</span> <span class="mi">100</span><span class="p">,</span>
+    <span class="n">cmap</span><span class="o">=</span><span class="s2">"vlag"</span><span class="p">,</span>
+    <span class="n">levels</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">im2</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">contour</span><span class="p">(</span>
+    <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">conc_grid</span><span class="p">),</span>
+    <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">ka_grid</span><span class="p">),</span>
+    <span class="n">error_grid</span> <span class="o">*</span> <span class="mi">100</span><span class="p">,</span>
+    <span class="n">levels</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">],</span>
+    <span class="n">colors</span><span class="o">=</span><span class="s2">"w"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">clabel</span><span class="p">(</span>
+    <span class="n">im2</span><span class="p">,</span> <span class="n">im2</span><span class="o">.</span><span class="n">levels</span><span class="p">,</span> <span class="n">inline</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="s2">"small"</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s2">"Error = </span><span class="si">%.1f</span><span class="s2"> </span><span class="si">%%</span><span class="s2">"</span>
+<span class="p">)</span>
+
+
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"pC"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"pKa"</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="mf">0.001</span><span class="p">),</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="mf">4e-11</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span>
+    <span class="s2">"Example calculation"</span><span class="p">,</span>
+    <span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="mf">0.001</span><span class="p">),</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="mf">4e-11</span><span class="p">)),</span>
+    <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">100</span><span class="p">,</span> <span class="o">-</span><span class="mi">160</span><span class="p">),</span>
+    <span class="n">color</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span>
+    <span class="n">textcoords</span><span class="o">=</span><span class="s2">"offset points"</span><span class="p">,</span>
+    <span class="n">arrowprops</span><span class="o">=</span><span class="p">{</span><span class="s2">"arrowstyle"</span><span class="p">:</span> <span class="s2">"-&gt;"</span><span class="p">},</span>
+<span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Error (%)"</span><span class="p">)</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">despine</span><span class="p">(</span><span class="n">fig</span><span class="o">=</span><span class="n">fig</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/posts_2022_acid_acid_18_0.png" src="../../../_static/images/2022/acid/posts_2022_acid_acid_18_0.png">
+</div>
+</div>
+<p>To get an error below 1%:</p>
+<ul class="simple">
+<li><p>If the concentration is lower than <span class="math notranslate nohighlight">\(10^{-6.7} = 2 \times 10^{-7}\)</span> we should not use the approximation.</p></li>
+<li><p>If the concentration is higher than <span class="math notranslate nohighlight">\(2 \times 10^{-7}\)</span> , we can use it as long as <span class="math notranslate nohighlight">\(K_\text{a} [\text{HA}]_0 &gt; 3.3 K_\text{w}\)</span> (that is <span class="math notranslate nohighlight">\(\text{p}K_\text{a} + \text{pC} &lt; 13.4\)</span>).</p></li>
+</ul>
+<p>For the example calculation I did, the error (<span class="math notranslate nohighlight">\(\text{pH} = 6.7\)</span> vs. <span class="math notranslate nohighlight">\(\text{pH} = 6.65\)</span>) was around 1% (as can also be seen in the figure above). For this case: <span class="math notranslate nohighlight">\(K_\text{a} [\text{HA}]_0 = 4 \times 10^{-14} &gt; 3.3 K_\text{w}\)</span>. Also, from the figure above, the error should be about 10% for a concentration of <span class="math notranslate nohighlight">\(10^{-5}\)</span>:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pH1</span> <span class="o">=</span> <span class="n">calculate_ph_full</span><span class="p">(</span><span class="mf">1e-5</span><span class="p">,</span> <span class="mf">4.0e-11</span><span class="p">,</span> <span class="mf">1e-14</span><span class="p">)</span>
+<span class="n">pH2</span> <span class="o">=</span> <span class="n">calculate_ph_approximate</span><span class="p">(</span><span class="mf">1e-5</span><span class="p">,</span> <span class="mf">4e-11</span><span class="p">)</span>
+<span class="n">error</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">pH2</span> <span class="o">-</span> <span class="n">pH1</span><span class="p">)</span> <span class="o">/</span> <span class="n">pH1</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error = </span><span class="si">{</span><span class="n">error</span><span class="o">*</span><span class="mi">100</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">%"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Error = 10.13%
+</pre></div></div>
+</div>
+<p>Let us also check how the error varies with the final pH:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">ph_full</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="mf">100.0</span> <span class="o">*</span> <span class="n">error_grid</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="n">s</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"pH"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Error (%)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">":"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Error = 1%"</span><span class="p">)</span>
+<span class="n">idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">error_grid</span> <span class="o">&gt;</span> <span class="mf">0.01</span><span class="p">)</span>
+<span class="n">pH_min</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">ph_full</span><span class="p">[</span><span class="n">idx</span><span class="p">])</span>
+<span class="n">limits</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">get_xlim</span><span class="p">()</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axvspan</span><span class="p">(</span>
+    <span class="n">xmin</span><span class="o">=</span><span class="n">pH_min</span><span class="p">,</span>
+    <span class="n">xmax</span><span class="o">=</span><span class="nb">max</span><span class="p">(</span><span class="n">limits</span><span class="p">),</span>
+    <span class="n">lw</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"pH &gt; </span><span class="si">{</span><span class="n">pH_min</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="se">\n</span><span class="s2">(Error &gt; 1%)"</span><span class="p">,</span>
+    <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
+    <span class="n">zorder</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">limits</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+
+<span class="n">sns</span><span class="o">.</span><span class="n">despine</span><span class="p">(</span><span class="n">fig</span><span class="o">=</span><span class="n">fig</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/posts_2022_acid_acid_22_0.png" src="../../../_static/images/2022/acid/posts_2022_acid_acid_22_0.png">
+</div>
+</div>
+<p>So the text from <a class="reference external" href="https://en.wikipedia.org/wiki/RICE_chart">Wikipedia</a>:</p>
+<blockquote>
+<div><p>Note that in this example, we are assuming that the acid is not very weak, and that the concentration is not very dilute, so that the concentration of [OH−] ions can be neglected. This is equivalent to the assumption that the final pH will be below about 6 or so.</p>
+</div></blockquote>
+<p>is a nice summary. If we use the quadratic equation and get a pH below 6, then we do not need to put in the extra work with solving the cubic equation. Here is a visualisation of that rule:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+<span class="n">im</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">contourf</span><span class="p">(</span>
+    <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">conc_grid</span><span class="p">),</span>
+    <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">ka_grid</span><span class="p">),</span>
+    <span class="n">error_grid</span> <span class="o">*</span> <span class="mi">100</span><span class="p">,</span>
+    <span class="n">cmap</span><span class="o">=</span><span class="s2">"vlag"</span><span class="p">,</span>
+    <span class="n">levels</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">im2</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">contour</span><span class="p">(</span>
+    <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">conc_grid</span><span class="p">),</span>
+    <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">ka_grid</span><span class="p">),</span>
+    <span class="n">error_grid</span> <span class="o">*</span> <span class="mi">100</span><span class="p">,</span>
+    <span class="n">levels</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+    <span class="n">colors</span><span class="o">=</span><span class="s2">"w"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">clabel</span><span class="p">(</span>
+    <span class="n">im2</span><span class="p">,</span> <span class="n">im2</span><span class="o">.</span><span class="n">levels</span><span class="p">,</span> <span class="n">inline</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="s2">"small"</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s2">"Error = </span><span class="si">%.1f</span><span class="s2"> </span><span class="si">%%</span><span class="s2">"</span>
+<span class="p">)</span>
+
+
+<span class="n">im3</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">contour</span><span class="p">(</span>
+    <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">conc_grid</span><span class="p">),</span>
+    <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">ka_grid</span><span class="p">),</span>
+    <span class="n">ph_full</span><span class="p">,</span>
+    <span class="n">levels</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">],</span>
+    <span class="n">colors</span><span class="o">=</span><span class="s2">"w"</span><span class="p">,</span>
+    <span class="n">linestyles</span><span class="o">=</span><span class="s2">"dashed"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">clabel</span><span class="p">(</span><span class="n">im3</span><span class="p">,</span> <span class="n">im3</span><span class="o">.</span><span class="n">levels</span><span class="p">,</span> <span class="n">inline</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="s2">"small"</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s2">"pH = </span><span class="si">%.1f</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"pC"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"pKa"</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Error (%)"</span><span class="p">)</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">despine</span><span class="p">(</span><span class="n">fig</span><span class="o">=</span><span class="n">fig</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/posts_2022_acid_acid_24_0.png" src="../../../_static/images/2022/acid/posts_2022_acid_acid_24_0.png">
+</div>
+</div>
+</section>
+<section id="discovering-the-rules-by-a-decision-tree">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">Discovering the “rules” by a decision tree</a><a class="headerlink" href="#discovering-the-rules-by-a-decision-tree" title="Link to this heading">#</a></h2>
+<p>I found the rules stated above with the following decision tree:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.tree</span><span class="w"> </span><span class="kn">import</span> <span class="n">DecisionTreeClassifier</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.tree</span><span class="w"> </span><span class="kn">import</span> <span class="n">export_graphviz</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">graphviz</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"ka"</span><span class="p">:</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">ka_grid</span><span class="o">.</span><span class="n">ravel</span><span class="p">()),</span>
+    <span class="s2">"conc"</span><span class="p">:</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">conc_grid</span><span class="o">.</span><span class="n">ravel</span><span class="p">()),</span>
+    <span class="s2">"ka*cons/kw"</span><span class="p">:</span> <span class="n">ka_grid</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span> <span class="o">*</span> <span class="n">conc_grid</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span> <span class="o">/</span> <span class="mf">1e-14</span><span class="p">,</span>
+    <span class="s2">"class"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">ka_grid</span><span class="o">.</span><span class="n">ravel</span><span class="p">()),</span>
+<span class="p">}</span>
+<span class="n">data</span><span class="p">[</span><span class="s2">"class"</span><span class="p">][</span><span class="n">error_grid</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mf">0.01</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="n">data</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+</pre></div>
+</div>
+<div class="output_area rendered_html docutils container">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>ka</th>
+      <th>conc</th>
+      <th>ka*cons/kw</th>
+      <th>class</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1.400000e+01</td>
+      <td>14.0</td>
+      <td>1.000000e-14</td>
+      <td>1.0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>1.380000e+01</td>
+      <td>14.0</td>
+      <td>1.584893e-14</td>
+      <td>1.0</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>1.360000e+01</td>
+      <td>14.0</td>
+      <td>2.511886e-14</td>
+      <td>1.0</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>1.340000e+01</td>
+      <td>14.0</td>
+      <td>3.981072e-14</td>
+      <td>1.0</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>1.320000e+01</td>
+      <td>14.0</td>
+      <td>6.309573e-14</td>
+      <td>1.0</td>
+    </tr>
+    <tr>
+      <th>...</th>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+    </tr>
+    <tr>
+      <th>5995</th>
+      <td>4.975930e-14</td>
+      <td>-1.8</td>
+      <td>6.309573e+15</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>5996</th>
+      <td>-2.000000e-01</td>
+      <td>-1.8</td>
+      <td>1.000000e+16</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>5997</th>
+      <td>-4.000000e-01</td>
+      <td>-1.8</td>
+      <td>1.584893e+16</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>5998</th>
+      <td>-6.000000e-01</td>
+      <td>-1.8</td>
+      <td>2.511886e+16</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>5999</th>
+      <td>-8.000000e-01</td>
+      <td>-1.8</td>
+      <td>3.981072e+16</td>
+      <td>0.0</td>
+    </tr>
+  </tbody>
+</table>
+<p>6000 rows × 4 columns</p>
+</div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">X</span> <span class="o">=</span> <span class="n">data</span><span class="p">[[</span><span class="s2">"ka"</span><span class="p">,</span> <span class="s2">"conc"</span><span class="p">,</span> <span class="s2">"ka*cons/kw"</span><span class="p">]]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"class"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+<span class="n">tree</span> <span class="o">=</span> <span class="n">DecisionTreeClassifier</span><span class="p">(</span><span class="n">max_depth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">tree</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+
+<span class="n">dot_data</span> <span class="o">=</span> <span class="n">export_graphviz</span><span class="p">(</span>
+    <span class="n">tree</span><span class="p">,</span>
+    <span class="n">out_file</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">feature_names</span><span class="o">=</span><span class="p">[</span><span class="s2">"pKa"</span><span class="p">,</span> <span class="s2">"pC"</span><span class="p">,</span> <span class="s2">"Ka*cons/Kw"</span><span class="p">],</span>
+    <span class="n">class_names</span><span class="o">=</span><span class="p">[</span><span class="s2">"Approximation OK"</span><span class="p">,</span> <span class="s2">"Approximation not ok"</span><span class="p">],</span>
+    <span class="n">rounded</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">filled</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">display</span>
+
+<span class="n">display</span><span class="p">(</span><span class="n">graphviz</span><span class="o">.</span><span class="n">Source</span><span class="p">(</span><span class="n">dot_data</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/posts_2022_acid_acid_28_0.svg" src="../../../_static/images/2022/acid/posts_2022_acid_acid_28_0.svg">
+</div>
+</div>
+</section>
+<section id="summary">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">Summary</a><a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>The simplest thing to do is to use the quadratic equation. If the pH is 6 or smaller,
+this is good enough. If the pH is above 6, redo the calculation with the
+cubic equation.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction">Introduction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#calculating-the-ph-in-a-weak-acid">Calculating the pH in a weak acid</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solving-the-approximate-equation">Solving the approximate equation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solving-the-full-equation">Solving the full equation</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-the-solutions">Comparing the solutions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#discovering-the-rules-by-a-decision-tree">Discovering the “rules” by a decision tree</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2022–2026, Anders Lervik.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
